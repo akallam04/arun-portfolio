@@ -3,7 +3,7 @@ export const PAGES = [
     id: "home",
     label: "Home",
     nav: "home",
-    caption: "Meet Arun Teja Reddy Kallam, Software and AI Engineer.",
+    caption: "Meet Arun Teja Reddy Kallam, a CS student at Arizona State open to new grad SWE and AI roles.",
   },
   { id: "about", label: "About", nav: "about", caption: "Who he is and how he works." },
   {
@@ -34,7 +34,7 @@ export const PAGES = [
     id: "experience",
     label: "Experience",
     nav: "experience",
-    caption: "What he built at BYLD Commerce and Food Forest AI.",
+    caption: "Where he has worked: ProfessorDM, BYLD Commerce, and earlier roles.",
   },
   {
     id: "education",
@@ -43,7 +43,6 @@ export const PAGES = [
     caption: "His degree at Arizona State and the courses behind it.",
   },
   { id: "skills", label: "Skills", nav: "skills", caption: "Every skill, connected to where he used it." },
-  { id: "github", label: "GitHub", nav: "github", caption: "His latest work, live from GitHub." },
   { id: "contact", label: "Contact", nav: "contact", caption: "Liked what you saw? Send Arun a message." },
 ] as const;
 
@@ -56,7 +55,6 @@ export const NAV: { id: NavId; label: string; target: PageId }[] = [
   { id: "experience", label: "Experience", target: "experience" },
   { id: "education", label: "Education", target: "education" },
   { id: "skills", label: "Skills", target: "skills" },
-  { id: "github", label: "GitHub", target: "github" },
   { id: "contact", label: "Contact", target: "contact" },
 ];
 

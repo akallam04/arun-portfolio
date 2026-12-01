@@ -296,3 +296,10 @@ export const ServerIcon = (p: IconProps) => (
     <path d="M8 7.5h.01M8 16.5h.01" />
   </Base>
 );
+
+export const LockIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Base>
+);

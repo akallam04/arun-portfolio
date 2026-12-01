@@ -13,7 +13,6 @@ import {
   CopyIcon,
   FileIcon,
   FolderIcon,
-  GitHubIcon,
   HomeIcon,
   MailIcon,
   PlayCircleIcon,
@@ -42,7 +41,6 @@ const PAGE_ICONS: Record<string, React.ReactNode> = {
   experience: <BriefcaseIcon size={16} />,
   education: <CapIcon size={16} />,
   skills: <SparkIcon size={16} />,
-  github: <GitHubIcon size={16} />,
   contact: <MailIcon size={16} />,
 };
 

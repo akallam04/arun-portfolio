@@ -19,9 +19,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const SITE = PROFILE.site;
-const TITLE = "Arun Kallam | Software and AI Engineer";
+const TITLE = `${PROFILE.name} | ${PROFILE.open}`;
 const DESCRIPTION =
-  "Arun Teja Reddy Kallam builds AI agents and tests whether they really work. Computer Science at Arizona State University, graduating May 2027. Open to full-time Software and AI Engineer roles.";
+  "Arun Teja Reddy Kallam builds AI agents and tests whether they really work. Computer Science at Arizona State University, graduating May 2027. Open to new grad SWE and AI roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   keywords: [
     "Arun Kallam",
     "Arun Teja Reddy Kallam",
-    "Software and AI Engineer",
+    "new grad SWE",
     "AI agents",
     "LLM evaluation",
     "ASU Computer Science",
@@ -67,7 +67,11 @@ const personJsonLd = {
   "@type": "Person",
   name: "Arun Teja Reddy Kallam",
   alternateName: "Arun Kallam",
-  jobTitle: "Software and AI Engineer",
+  jobTitle: PROFILE.jobTitle,
+  worksFor: {
+    "@type": "Organization",
+    name: PROFILE.employer,
+  },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Arizona State University",

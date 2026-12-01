@@ -1,22 +1,20 @@
 import { ImageResponse } from "next/og";
 import { archivoFonts } from "@/lib/og-font";
-import { PROFILE } from "@/lib/data";
+import { HOME, PROFILE } from "@/lib/data";
 
 export const size = { width: 1584, height: 396 };
 
-const STATS = [
-  { value: "0 of 200", label: "changes the customer never agreed to" },
-  { value: "16,994", label: "Shortfall runs, all public" },
-  { value: "3,120", label: "Oversold test runs, rechecked in CI" },
-];
-
-const AVAILABILITY = "Open to full-time Software and AI Engineer roles from May 2027";
+const NAME = PROFILE.name;
+const SCHOOL = PROFILE.school;
+const OPEN = PROFILE.open;
+const TAGLINE = HOME.lede;
 const SITE = PROFILE.domain;
 
 export async function GET() {
   const fonts = await archivoFonts([
-    { text: STATS.map((stat) => stat.value).join(""), weight: 800, stretch: 116 },
-    { text: `${STATS.map((stat) => stat.label).join("")}${AVAILABILITY}${SITE}`, weight: 500, stretch: 100 },
+    { text: NAME, weight: 800, stretch: 120 },
+    { text: SCHOOL, weight: 700, stretch: 112 },
+    { text: `${OPEN}${TAGLINE}${SITE}`, weight: 500, stretch: 100 },
   ]);
   const family = (stretch: number) => (fonts.some((font) => font.name === `Archivo${stretch}`) ? `Archivo${stretch}` : "sans-serif");
 
@@ -34,38 +32,34 @@ export async function GET() {
           color: "#14304a",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", marginLeft: 560 }}>
-          <div style={{ display: "flex", gap: 20 }}>
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  width: 290,
-                  padding: "22px 26px",
-                  borderRadius: 22,
-                  border: "1px solid rgba(15,23,42,0.10)",
-                  background: "rgba(255,255,255,0.6)",
-                  boxShadow: "0 14px 40px rgba(30,80,150,0.12)",
-                }}
-              >
-                <div style={{ display: "flex", fontFamily: family(116), fontSize: 46, fontWeight: 800, color: "#14304a" }}>
-                  {stat.value}
-                </div>
-                <div style={{ display: "flex", marginTop: 6, fontFamily: family(100), fontSize: 19, fontWeight: 500, color: "#29445f" }}>
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginLeft: 560,
+            padding: "34px 44px",
+            borderRadius: 28,
+            border: "1px solid rgba(15,23,42,0.10)",
+            background: "rgba(255,255,255,0.55)",
+            boxShadow: "0 18px 48px rgba(30,80,150,0.14)",
+          }}
+        >
+          <div style={{ display: "flex", fontFamily: family(120), fontSize: 68, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }}>
+            {NAME}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 28 }}>
-            <div style={{ width: 10, height: 10, borderRadius: 999, background: "#10b981" }} />
-            <div style={{ display: "flex", fontFamily: family(100), fontSize: 22, fontWeight: 500, color: "#047857" }}>
-              {AVAILABILITY}
+          <div style={{ display: "flex", marginTop: 14, fontFamily: family(112), fontSize: 30, fontWeight: 700, color: "#14304a" }}>
+            {SCHOOL}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 12 }}>
+            <div style={{ width: 11, height: 11, borderRadius: 999, background: "#10b981", marginRight: 12 }} />
+            <div style={{ display: "flex", fontFamily: family(100), fontSize: 24, fontWeight: 500, color: "#047857" }}>
+              {OPEN}
             </div>
           </div>
-          <div style={{ display: "flex", marginTop: 10, fontFamily: family(100), fontSize: 22, fontWeight: 500, color: "#0369a1" }}>
+          <div style={{ display: "flex", marginTop: 8, fontFamily: family(100), fontSize: 24, fontWeight: 500, color: "#29445f" }}>
+            {TAGLINE}
+          </div>
+          <div style={{ display: "flex", marginTop: 14, fontFamily: family(100), fontSize: 20, fontWeight: 500, color: "#0369a1" }}>
             {SITE}
           </div>
         </div>

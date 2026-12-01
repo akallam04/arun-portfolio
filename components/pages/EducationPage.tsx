@@ -1,6 +1,6 @@
 "use client";
 
-import { BEYOND_CLASS, COURSEWORK, EDUCATION, OPENAUTODATA, schoolProgress } from "@/lib/data";
+import { BEYOND_CLASS, COURSES, EDUCATION, OPENAUTODATA, schoolProgress } from "@/lib/data";
 import { ease, phase, useFigureClock } from "@/lib/figure";
 import { ArrowRightIcon, CalendarIcon, CapIcon, GitHubIcon, PinIcon, SparkIcon } from "../icons";
 import { SpotlightCard, useNow } from "../ui";
@@ -131,26 +131,16 @@ export function EducationPage() {
             contentClassName="flex h-full flex-col p-5 desk:justify-center desk:p-[clamp(16px,2.8vh,40px)]"
           >
             <h3 className="text-[15px] font-bold text-ink desk:text-[clamp(14px,2.1vh,24px)]">Coursework</h3>
-            <div className="mt-3 grid gap-4 sm:grid-cols-3 desk:mt-[clamp(8px,1.8vh,24px)] desk:gap-[clamp(10px,1.6vw,28px)]">
-              {COURSEWORK.map((group) => (
-                <div key={group.name} className="min-w-0">
-                  <h4 className="text-[13px] font-semibold text-accent-strong desk:text-[clamp(12.5px,1.75vh,19px)]">
-                    {group.name}
-                  </h4>
-                  <ul className="mt-1.5 grid gap-1.5 desk:mt-[clamp(4px,1vh,12px)] desk:gap-[clamp(4px,1.1vh,13px)]">
-                    {group.courses.map((course) => (
-                      <li
-                        key={course.name}
-                        className="rounded-xl border border-slate-900/[0.09] bg-white/75 px-3 py-2 text-[14px] leading-snug text-ink shadow-[0_4px_14px_rgba(30,80,150,0.05)] desk:px-[clamp(9px,1.5vh,18px)] desk:py-[clamp(5px,1.25vh,15px)] desk:text-[clamp(12.5px,1.95vh,21px)]"
-                      >
-                        {course.name}
-
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <ol className="mt-3 grid gap-1.5 sm:grid-cols-2 desk:mt-[clamp(8px,1.8vh,24px)] desk:grid-cols-3 desk:gap-[clamp(5px,1.1vh,13px)]">
+              {COURSES.map((course) => (
+                <li
+                  key={course}
+                  className="flex items-center rounded-xl border border-slate-900/[0.09] bg-white/75 px-3 py-2 text-[14px] leading-snug text-ink shadow-[0_4px_14px_rgba(30,80,150,0.05)] desk:px-[clamp(9px,1.5vh,18px)] desk:py-[clamp(5px,1.25vh,15px)] desk:text-[clamp(12.5px,1.9vh,21px)]"
+                >
+                  {course}
+                </li>
               ))}
-            </div>
+            </ol>
           </SpotlightCard>
 
           <SpotlightCard
@@ -163,6 +153,9 @@ export function EducationPage() {
             </p>
             <p className="mt-2 text-[15px] leading-snug text-ink-2 desk:mt-[clamp(6px,1.2vh,14px)] desk:text-[clamp(13.5px,2vh,22px)]">
               {BEYOND_CLASS.text}
+            </p>
+            <p className="mt-1.5 text-[13px] font-medium text-muted desk:mt-[clamp(4px,0.8vh,10px)] desk:text-[clamp(12px,1.6vh,17px)]">
+              {BEYOND_CLASS.certification}
             </p>
             <div className="mt-3 flex flex-wrap gap-2 desk:mt-[clamp(8px,1.8vh,22px)]">
               <a

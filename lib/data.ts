@@ -10,18 +10,22 @@ export const PROFILE = {
   site: "https://arunkallam.com",
   domain: "arunkallam.com",
   repo: "https://github.com/akallam04/arun-portfolio",
-  availability: "Open to full-time Software and AI Engineer roles. Graduating in May 2027.",
+  availability: "Open to new grad SWE and AI roles. Graduating in May 2027.",
+  open: "Open to new grad SWE and AI roles",
+  school: "CS @ Arizona State '27",
+  jobTitle: "Software Engineer (Capstone)",
+  employer: "ProfessorDM Technologies Inc.",
 } as const;
 
 export const HOME = {
   hello: "Hi, I'm",
   first: "Arun",
   last: "Kallam",
-  role: "Software and AI Engineer",
+  role: "Software Engineer (Capstone) at ProfessorDM",
   lede: "I build AI agents and test whether they really work.",
   status: {
     title: "Class of 2027, Arizona State",
-    text: "Looking for my first full-time team as a Software or AI Engineer. I'll bring the agents and the tests.",
+    text: "Open to new grad SWE and AI roles. I'll bring the agents and the tests.",
     from: "Aug 2023",
     to: "May 2027",
   },
@@ -67,9 +71,10 @@ export const SHOPIFY: MainProject = {
   id: "shopify",
   repo: "shopify-support-agent",
   name: "Shopify AI Support Agent",
-  subtitle: "Customer support AI agent for a Shopify store",
+  subtitle: "An AI agent that handles a Shopify store's support chats",
   built: "Built Jul to Oct 2026",
   hook: "It changes nothing until the customer clearly says yes.",
+  line: "It answers product and policy questions with RAG and cancels orders, changes addresses and starts returns via tool calls to a 6-tool MCP server over Shopify's GraphQL API.",
   links: [
     { label: "Live demo", href: "https://shopify-support-agent.vercel.app", icon: "demo" },
     { label: "Code", href: "https://github.com/akallam04/shopify-support-agent", icon: "code" },
@@ -79,24 +84,24 @@ export const SHOPIFY: MainProject = {
       icon: "test",
     },
   ],
-  stageLabel: "The eval, 200 simulated conversations per setting",
+  stageLabel: "The eval, 200 simulated chats per setting",
   stageSummary:
-    "One dot per simulated conversation, 200 per setting. With the rule asked in the prompt, 42 of 200 conversations changed something the customer never agreed to. With the gate in code, 0 of 200 did. Resolved safely: 75.5% with the rule in the prompt, 95% with the gate in code. Then an eval-gated model switch: cost per resolved conversation went from $0.0132 on Claude Haiku 4.5 to $0.0007 on Claude Haiku 5.5. A second mode, Try the gate, is a simplified support chat where you pick the customer's reply.",
+    "One dot per simulated chat, 200 per setting. With prompt-only rules, 42 of 200 chats had an unsafe change. With the code-enforced confirmation gate, 0 of 200 did. Safe resolution: 75.5% with prompt-only rules, 95% with the gate in code. Then the model switch: cost per resolved chat went from $0.0132 on Claude Haiku 4.5 to $0.0007 on Claude Haiku 5.5, after Haiku 5.5 passed the same eval. A second mode, Try the gate, is a simplified support chat where you pick the customer's reply.",
   cards: [
     {
       label: "With the gate in code",
       value: "0 of 200",
-      text: "conversations changed something the customer never agreed to. With the rule only in the prompt: 42 of 200.",
+      text: "simulated chats had an unsafe change, down from 42 with prompt-only rules.",
     },
     {
-      label: "Resolved safely",
+      label: "Safe resolution",
       value: "95%",
-      text: "with the gate in code, up from 75.5% with the rule only in the prompt.",
+      text: "with the gate in code, up from 75.5% with prompt-only rules.",
     },
     {
-      label: "Cost per resolved conversation",
+      label: "Cost per resolved chat",
       value: "$0.0007",
-      text: "on Claude Haiku 5.5, down from $0.0132 on Haiku 4.5, after an eval-gated switch with zero unsafe writes.",
+      text: "on Claude Haiku 5.5, down from $0.0132 on Haiku 4.5. The switch came after Haiku 5.5 passed the same eval.",
     },
   ],
   tech: ["Python", "LangGraph", "FastAPI", "Claude API", "MCP", "ChromaDB", "AWS"],
@@ -114,7 +119,7 @@ export const OVERSOLD: MainProject = {
   name: "Oversold",
   subtitle: "Race-condition tester for e-commerce checkouts",
   built: "Built Oct to Nov 2026",
-  hook: "Tests whether an online store can sell more than it has in stock.",
+  hook: "Tests whether a store can sell more than it has in stock.",
   links: [
     {
       label: "Walkthrough",
@@ -140,17 +145,17 @@ export const OVERSOLD: MainProject = {
     {
       label: "Jepsen-style Go harness",
       value: "3,120",
-      text: "recorded runs against local copies of Medusa, checking stock and order rules on every request and database row. CI rechecks every verdict.",
+      text: "runs, all rechecked in CI. It races concurrent checkouts on local Medusa copies and checks every request and database row.",
     },
     {
       label: "Reproduced two unfixed oversell bugs",
       value: "87 of 90",
-      text: "runs sold the last unit twice on two servers with the default in-memory lock. A multi-line cart oversold in 30 of 30 on each of three releases.",
+      text: "runs where two servers sold the last unit twice with the default in-memory lock. A multi-line cart oversold in 30 of 30 runs on each of three Medusa releases.",
     },
     {
       label: "Verified two unmerged community fixes",
       value: "0 of 30",
-      text: "for each fix on its own bug, built from the PR's source. Neither fixes both.",
+      text: "Built from each PR's source, each took its own bug to 0 of 30. Neither fixes both.",
     },
   ],
   tech: ["Go", "PostgreSQL", "Redis", "Docker"],
@@ -164,8 +169,8 @@ export const SHORTFALL: MainProject = {
   name: "Shortfall",
   subtitle: "LLM agent benchmark for e-commerce race bugs",
   built: "Built Oct to Nov 2026",
-  hook: "Can a cheap AI agent find real checkout bugs, and can we trust what it says?",
-  line: "A Claude agent reads MedusaJS checkout code and writes race-condition tests that Oversold runs. A bug counts only if its community fix clears the failure.",
+  hook: "Can a cheap AI agent reproduce real checkout bugs, and can we trust what it says?",
+  line: "A Claude agent reads MedusaJS code and writes race tests that Oversold runs, credited only if the community fix clears the failure.",
   links: [
     {
       label: "Walkthrough",
@@ -191,12 +196,12 @@ export const SHORTFALL: MainProject = {
     {
       label: "Each race scenario",
       value: "7 of 10",
-      text: "With no bug report, Claude Haiku 5.5 reproduced each race scenario in 7 of 10 trials, for under 2 US cents a trial.",
+      text: "With no bug report, Claude Haiku 5.5 reproduced each race scenario in 7 of 10 trials for under 2 cents per trial.",
     },
     {
       label: "All 3 bug scenarios",
       value: "10 of 10",
-      text: "trials for a simple test grid with no AI. Claude Haiku 5.5 did it in 3 of 10.",
+      text: "trials for a no-AI test grid. Claude Haiku 5.5 covered all 3 bug scenarios in only 3 of 10.",
     },
     {
       label: "All public",
@@ -205,7 +210,7 @@ export const SHORTFALL: MainProject = {
     },
   ],
   tech: ["Python", "Claude API", "Docker"],
-  extra: ["Prompt caching", "Retries", "Crash-safe resume", "Hard $20 cap"],
+  extra: ["Prompt caching", "Retries", "Crash-safe resume", "$5.75 spent of a hard $20 cap"],
 };
 
 export const MAIN_PROJECTS: MainProject[] = [SHOPIFY, OVERSOLD, SHORTFALL];
@@ -289,17 +294,33 @@ export const MORE_PROJECTS: MoreProject[] = [
 ];
 
 export type Job = {
-  id: "byld" | "foodforest" | "prodigy";
+  id: "professordm" | "byld" | "foodforest" | "prodigy";
   role: string;
   company: string;
   place: string;
   dates: string;
   start: string;
-  /** Resume bullets. Text between ** marks is bold, as on the resume. */
+  /** Compact card under "Earlier". */
+  earlier?: boolean;
+  /** Resume bullets (LinkedIn lines for the earlier roles). Text between ** marks is bold, as on the resume. */
   lines: string[];
 };
 
+/** Newest first. The resume has the capstone and BYLD; LinkedIn also keeps Food Forest AI and Prodigy InfoTech. */
 export const EXPERIENCE: Job[] = [
+  {
+    id: "professordm",
+    role: "Software Engineer (Capstone)",
+    company: "ProfessorDM Technologies Inc.",
+    place: "Tempe, AZ",
+    dates: "Aug 2026 to Present",
+    start: "Aug 2026 to Present",
+    lines: [
+      "Built the consumer app as its sole developer (**7 merged PRs**) for an LLM platform that drafts RAG-grounded replies to a creator's Instagram DMs, in Next.js, React, TypeScript and Supabase, so followers can search approved answers.",
+      "Wrote the publish rules for AI-drafted answers (6 checks, such as creator approval, no open safety flag and no follower details), used in 3 teammates' tickets, and enforced the read side with 3 PostgreSQL row-level security policies.",
+      "Implemented answer search (Unicode word-prefix matching, topic ranking) and an AI-assisted label on every answer, and wrote **38 Vitest tests**, including one that fails if a follower field is ever read, run in CI on every PR.",
+    ],
+  },
   {
     id: "byld",
     role: "Web Development Intern",
@@ -308,9 +329,9 @@ export const EXPERIENCE: Job[] = [
     dates: "Jun 2026 to Aug 2026",
     start: "Jun 2026",
     lines: [
-      "Developed a Python build and diffing pipeline that turns one HTML/CSS/JavaScript codebase into **14 Squarespace-ready artifacts** (header/footer injections, custom CSS, 11 section blocks), cutting site updates to minutes.",
-      "Architected a framework-free JavaScript front end with a deterministic SVG state machine and scroll-driven UI states.",
-      "Shipped it to production on Squarespace, debugging **4 platform-level conflicts** (CSS cascade overrides, fixed-position overlays, anchor navigation, header-class collisions), and customized client Shopify storefront themes.",
+      "Built a Python build tool that turns one HTML/CSS/JavaScript codebase into **14 deployable files** and detects changes, since Squarespace has no build step, so each release re-pastes only the changed files.",
+      "Architected a framework-free JavaScript UI with a 4-state scroll story and an SVG state machine that pauses off-screen.",
+      "Debugged **4 platform-level conflicts** (CSS cascade overrides, fixed-position overlays, anchor navigation, header-class collisions) to deploy it to BYLD's Squarespace account, and maintained client Shopify stores.",
     ],
   },
   {
@@ -320,10 +341,9 @@ export const EXPERIENCE: Job[] = [
     place: "Philadelphia, PA",
     dates: "Jun 2025 to Jul 2025",
     start: "Jun 2025",
+    earlier: true,
     lines: [
-      "Built web-scraping and ETL pipelines that collect and normalize company data for an **AI-powered B2B search engine**.",
-      "Applied LLM-based extraction and classification to enrich and tag incomplete company profiles, then deduplicated the records and loaded them into **MySQL** for search ingestion.",
-      "Automated Pandas data validation checks across **500+ company profiles** to catch missing fields, anomalies and formatting errors before records reached the AI search engine, cutting manual review.",
+      "Built web-scraping and ETL pipelines that collect and normalize company data for an AI-powered B2B search engine.",
     ],
   },
   {
@@ -333,16 +353,15 @@ export const EXPERIENCE: Job[] = [
     place: "Mumbai, India",
     dates: "Sep 2024 to Oct 2024",
     start: "Sep 2024",
-    lines: [
-      "Shipped a MERN authentication portal with JWT sessions, bcrypt hashing and role-based access.",
-      "Built an Employee Management System with admin-only CRUD and a MongoDB aggregation dashboard.",
-    ],
+    earlier: true,
+    lines: ["Built an Employee Management System with admin-only CRUD and a MongoDB aggregation dashboard."],
   },
 ];
 
+/** The 14 deployable files BYLD's build tool makes: header, footer and custom CSS, plus 11 section blocks. */
 export const BYLD_TILES = ["Header", "Footer", "Custom CSS"] as const;
 export const BYLD_SECTIONS = 11;
-export const FOOD_FOREST_STEPS = ["Scrape", "Normalize", "LLM enrich", "Validate", "Dedupe", "MySQL"] as const;
+export const FOOD_FOREST_STEPS = ["Scrape", "Normalize", "Search"] as const;
 
 export function plainLine(line: string) {
   return line.replace(/\*\*/g, "");
@@ -358,15 +377,21 @@ export type SkillTarget =
   | "feedback-api"
   | "nba"
   | "sales"
+  | "site"
+  | "professordm"
   | "byld"
-  | "foodforest";
+  | "foodforest"
+  | "prodigy"
+  | "coursework";
 
 export type SkillTargetInfo = {
   id: SkillTarget;
   name: string;
-  kind: "project" | "work";
+  kind: "project" | "work" | "school";
   href: string;
   note: string;
+  /** Opens in a new tab with its own link label. */
+  external?: { label: string };
 };
 
 export const SKILL_TARGETS: SkillTargetInfo[] = [
@@ -397,25 +422,41 @@ export const SKILL_TARGETS: SkillTargetInfo[] = [
   },
   { id: "nba", name: "NBA Teams Dashboard", kind: "project", href: "#nba", note: "Dashboard for all 30 NBA franchises, with live search." },
   { id: "sales", name: "Sales Insights Dashboard", kind: "project", href: "#sales", note: "Analytics dashboard over 94,073 transactions, backed by MySQL." },
+  {
+    id: "site",
+    name: "This site",
+    kind: "project",
+    href: "https://github.com/akallam04/arun-portfolio",
+    note: "This portfolio, in Next.js, React and TypeScript.",
+    external: { label: "See the code" },
+  },
+  { id: "professordm", name: "ProfessorDM", kind: "work", href: "#experience", note: "Software Engineer (Capstone), Aug 2026 to Present." },
   { id: "byld", name: "BYLD Commerce", kind: "work", href: "#experience", note: "Web Development Intern, Jun 2026 to Aug 2026." },
   { id: "foodforest", name: "Food Forest AI", kind: "work", href: "#experience", note: "Junior Data Analyst, Jun 2025 to Jul 2025." },
+  { id: "prodigy", name: "Prodigy InfoTech", kind: "work", href: "#experience", note: "Full-Stack Web Development Intern, Sep 2024 to Oct 2024." },
+  { id: "coursework", name: "ASU coursework", kind: "school", href: "#education", note: "B.S. in Computer Science coursework at Arizona State." },
 ];
 
 export type Skill = { name: string; targets: SkillTarget[] };
 
-/** Groups and skills exactly as the resume lists them. Links only where the resume, a project's tags or its README show the skill. */
+const ALL_PROJECTS: SkillTarget[] = ["shopify", "oversold", "shortfall", "openautodata", "cefr", "goalsetter", "feedback-api", "nba", "sales", "site"];
+
+/**
+ * Groups and skills exactly as the resume lists them. A skill links only where the resume, the LinkedIn
+ * lines, a project's tags or README, or this site's own code shows it.
+ */
 export const SKILL_GROUPS: { name: string; skills: Skill[] }[] = [
   {
     name: "Languages",
     skills: [
-      { name: "Python", targets: ["shopify", "shortfall", "openautodata", "cefr", "feedback-api", "sales", "byld"] },
+      { name: "Python", targets: ["shopify", "shortfall", "openautodata", "cefr", "feedback-api", "sales", "byld", "foodforest"] },
+      { name: "TypeScript", targets: ["nba", "site", "professordm"] },
       { name: "Go", targets: ["oversold"] },
-      { name: "Java", targets: [] },
-      { name: "C/C++", targets: [] },
-      { name: "JavaScript", targets: ["shopify", "goalsetter", "byld"] },
-      { name: "TypeScript", targets: ["nba"] },
-      { name: "SQL", targets: ["openautodata", "sales"] },
-      { name: "HTML/CSS", targets: ["nba", "byld"] },
+      { name: "Java", targets: ["coursework"] },
+      { name: "C/C++", targets: ["coursework"] },
+      { name: "JavaScript", targets: ["shopify", "goalsetter", "byld", "prodigy"] },
+      { name: "SQL", targets: ["openautodata", "sales", "foodforest"] },
+      { name: "HTML/CSS", targets: ["nba", "site", "byld"] },
     ],
   },
   {
@@ -423,47 +464,41 @@ export const SKILL_GROUPS: { name: string; skills: Skill[] }[] = [
     skills: [
       { name: "LLM agents", targets: ["shopify", "shortfall", "openautodata"] },
       { name: "tool calling", targets: ["shopify"] },
-      { name: "LangGraph", targets: ["shopify", "openautodata"] },
       { name: "MCP", targets: ["shopify"] },
       { name: "RAG", targets: ["shopify"] },
+      { name: "LangGraph", targets: ["shopify", "openautodata"] },
       { name: "ChromaDB", targets: ["shopify"] },
       { name: "LLM evals", targets: ["shopify", "shortfall", "cefr", "feedback-api"] },
-      { name: "guardrails", targets: ["shopify"] },
-      { name: "Claude API", targets: ["shopify", "shortfall", "goalsetter", "feedback-api"] },
-      { name: "Claude Code", targets: [] },
+      { name: "guardrails", targets: ["shopify", "professordm"] },
+      { name: "Claude API", targets: ["shopify", "shortfall", "goalsetter", "feedback-api", "site"] },
+      { name: "Claude Code", targets: ["site"] },
     ],
   },
   {
-    name: "Backend & Cloud",
+    name: "Frameworks & Data",
     skills: [
       { name: "FastAPI", targets: ["shopify", "feedback-api"] },
-      { name: "REST APIs", targets: ["feedback-api"] },
-      { name: "AWS (Lambda, ECR, EventBridge)", targets: ["shopify"] },
+      { name: "REST APIs", targets: ["feedback-api", "site"] },
+      { name: "GraphQL", targets: ["shopify"] },
+      { name: "Next.js", targets: ["nba", "site", "professordm"] },
+      { name: "React", targets: ["goalsetter", "nba", "site", "professordm", "prodigy"] },
+      { name: "Supabase", targets: ["professordm"] },
+      { name: "PostgreSQL (row-level security)", targets: ["oversold", "professordm"] },
+      { name: "Redis", targets: ["oversold"] },
+    ],
+  },
+  {
+    name: "DevOps & Testing",
+    skills: [
+      { name: "AWS Lambda", targets: ["shopify"] },
       { name: "Docker", targets: ["shopify", "oversold", "shortfall", "feedback-api"] },
-      { name: "Vercel", targets: ["shopify", "openautodata", "goalsetter", "nba"] },
-      { name: "PostgreSQL", targets: ["oversold", "shortfall"] },
-      { name: "Redis", targets: ["oversold", "shortfall"] },
-    ],
-  },
-  {
-    name: "Testing & DevOps",
-    skills: [
-      { name: "pytest", targets: ["shopify", "openautodata"] },
-      { name: "Playwright (E2E)", targets: ["shopify", "nba"] },
-      { name: "concurrency testing", targets: ["oversold", "shortfall"] },
+      { name: "Vercel", targets: ["shopify", "openautodata", "goalsetter", "nba", "site"] },
       { name: "GitHub Actions CI", targets: ["shopify", "oversold", "shortfall", "feedback-api", "nba"] },
-      { name: "Git", targets: [] },
-    ],
-  },
-  {
-    name: "Data",
-    skills: [
-      { name: "Pandas", targets: ["sales", "foodforest"] },
-      { name: "MySQL", targets: ["sales", "foodforest"] },
-      { name: "web scraping", targets: ["foodforest"] },
-      { name: "ETL pipelines", targets: ["foodforest"] },
-      { name: "data validation", targets: ["foodforest"] },
-      { name: "LLM enrichment", targets: ["foodforest"] },
+      { name: "Git", targets: [...ALL_PROJECTS, "professordm"] },
+      { name: "pytest", targets: ["shopify", "openautodata"] },
+      { name: "Vitest", targets: ["professordm"] },
+      { name: "Playwright", targets: ["shopify", "nba"] },
+      { name: "concurrency testing", targets: ["oversold", "shortfall"] },
     ],
   },
 ];
@@ -508,56 +543,28 @@ export const EDUCATION = {
   graduation: "May 2027",
 } as const;
 
-export type Course = { name: string };
-
-/** Resume coursework plus the older site's list. */
-export const COURSEWORK: { name: string; courses: Course[] }[] = [
-  {
-    name: "AI and ML",
-    courses: [
-      { name: "Intro to AI" },
-      { name: "Foundations of Machine Learning" },
-      { name: "Probability & Statistics" },
-      { name: "Applied Linear Algebra" },
-    ],
-  },
-  {
-    name: "Systems and data",
-    courses: [
-      { name: "Operating Systems" },
-      { name: "Database Management" },
-      { name: "Information Assurance" },
-      { name: "Foundations of Data Visualization" },
-    ],
-  },
-  {
-    name: "Software",
-    courses: [
-      { name: "Data Structures & Algorithms" },
-      { name: "Software Engineering" },
-      { name: "Object-Oriented Programming" },
-      { name: "Principles of Programming Languages" },
-      { name: "Principles of Mobile Application Development" },
-      { name: "Human-Computer Interaction" },
-    ],
-  },
+/** The resume's 8 courses first, in its order, then the others already on the site. */
+export const COURSES: string[] = [
+  "Data Structures & Algorithms",
+  "Object-Oriented Programming",
+  "Operating Systems",
+  "Database Management",
+  "Software Engineering",
+  "Intro to AI",
+  "Foundations of Machine Learning",
+  "Probability & Statistics",
+  "Applied Linear Algebra",
+  "Information Assurance",
+  "Foundations of Data Visualization",
+  "Principles of Programming Languages",
+  "Principles of Mobile Application Development",
+  "Human-Computer Interaction",
 ];
+
+export const RESUME_COURSES = 8;
 
 export const BEYOND_CLASS = {
   title: "Beyond class",
   text: "Hacktoberfest Hack Day Tempe x sunhacks, Oct 2026. Built OpenAutodata with a team of four. I led the Snowflake data work.",
+  certification: "Certification: AI Fluency: Framework & Foundations",
 } as const;
-
-
-export const LANGUAGE_COLORS: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Go: "#00ADD8",
-  HTML: "#e34c26",
-  CSS: "#663399",
-  Java: "#b07219",
-  "Jupyter Notebook": "#DA5B0B",
-  Shell: "#89e051",
-  Other: "#8b949e",
-};

@@ -35,7 +35,7 @@ export const SUGGESTED_QUESTIONS = [
   "Why did a simple test grid beat the AI agent in Shortfall?",
   "What does the Shopify agent guarantee?",
   "What did Arun build at sunhacks?",
-  "Is Arun open to full-time roles?",
+  "Is Arun open to new grad roles?",
 ];
 
 export const AGENT_LIMITS = {

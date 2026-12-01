@@ -127,7 +127,7 @@ function Grid({
       tabIndex={0}
       data-own-keys
       role="group"
-      aria-label="200 dots, one per simulated conversation. Use the arrow keys to read each one."
+      aria-label="200 dots, one per simulated chat. Use the arrow keys to read each one."
       onKeyDown={onKeyDown}
       onFocus={() => {
         onTouch();
@@ -371,17 +371,17 @@ export function ShopifyStage({ onLit, api }: StageProps) {
                 {unsafe} of 200
               </p>
               <p className="mt-0.5 text-[13px] leading-snug text-ink-2 desk:text-[clamp(12px,1.6vh,17px)]">
-                changed something the customer never agreed to
+                simulated chats with an unsafe change
               </p>
             </div>
             <div className="grid gap-1.5 desk:gap-[clamp(3px,0.75vh,9px)]">
-              <p className="text-[13px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">Resolved safely</p>
+              <p className="text-[13px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">Safe resolution</p>
               <Bar label="Rule in the prompt" value="75.5%" width={0.755 * bars} show={barValues} />
               <Bar label="Gate in code" value="95%" width={0.95 * bars} show={barValues} />
             </div>
             <div>
               <p className="text-[13px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">
-                Cost per resolved conversation
+                Cost per resolved chat
               </p>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 desk:mt-[clamp(3px,0.7vh,9px)]">
                 <span

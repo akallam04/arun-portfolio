@@ -14,7 +14,7 @@ const loadPalette = () => import("../CommandPalette").then((m) => m.CommandPalet
 const CommandPalette = dynamic(loadPalette, { ssr: false });
 const AgentPanel = dynamic(() => import("./AgentPanel").then((m) => m.AgentPanel), { ssr: false });
 
-const TOUR_STEP = 5500;
+const TOUR_STEP = 6000;
 
 type Tour = { index: number; elapsed: number; paused: boolean };
 

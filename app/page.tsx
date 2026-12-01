@@ -5,7 +5,6 @@ import { MoreProjectsPage } from "@/components/pages/MoreProjectsPage";
 import { ExperiencePage } from "@/components/pages/ExperiencePage";
 import { EducationPage } from "@/components/pages/EducationPage";
 import { SkillsPage } from "@/components/pages/SkillsPage";
-import { GitHubPage } from "@/components/pages/GitHubPage";
 import { ContactPage } from "@/components/pages/ContactPage";
 import { ProjectFrame } from "@/components/project/ProjectFrame";
 import { OVERSOLD, SHOPIFY, SHORTFALL } from "@/lib/data";
@@ -26,7 +25,6 @@ export default async function Page() {
         <ExperiencePage />
         <EducationPage />
         <SkillsPage />
-        <GitHubPage data={github} />
         <ContactPage />
       </main>
     </SiteShell>

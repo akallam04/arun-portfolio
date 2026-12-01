@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SKILL_GROUPS, SKILL_TARGETS, type SkillTarget } from "@/lib/data";
 import { useInView, useReducedMotion, useRestartListener, useTicker } from "@/lib/figure";
 import { ArrowRightIcon, PauseIcon, PlayIcon } from "../icons";
-import { cn } from "@/lib/cn";
+import { cn, EXTERNAL } from "@/lib/cn";
 
 type Active =
   | { kind: "skill"; name: string }
@@ -209,6 +209,7 @@ export function SkillsPage() {
 
   const projects = SKILL_TARGETS.filter((target) => target.kind === "project");
   const work = SKILL_TARGETS.filter((target) => target.kind === "work");
+  const school = SKILL_TARGETS.filter((target) => target.kind === "school");
 
   const targetItem = (target: (typeof SKILL_TARGETS)[number]) => {
     const lit = litTargets.has(target.id);
@@ -216,6 +217,7 @@ export function SkillsPage() {
       <li key={target.id}>
         <a
           href={target.href}
+          {...(target.external ? EXTERNAL : {})}
           ref={(node) => {
             if (node) targetRefs.current.set(target.id, node);
             else targetRefs.current.delete(target.id);
@@ -227,7 +229,7 @@ export function SkillsPage() {
                               if (!pinned) rest();
                             }}
           className={cn(
-            "skill-chip block rounded-xl border px-3 py-1.5 text-[14px] font-semibold transition-[opacity,background-color,border-color,color] duration-200 desk:px-[clamp(9px,1.3vh,16px)] desk:py-[clamp(3px,0.62vh,8px)] desk:text-[clamp(12.5px,1.68vh,18px)]",
+            "skill-chip block whitespace-nowrap rounded-xl border px-3 py-1.5 text-[14px] font-semibold leading-tight transition-[opacity,background-color,border-color,color] duration-200 desk:px-[clamp(8px,1.2vh,15px)] desk:py-[clamp(2px,0.45vh,7px)] desk:text-[clamp(12.5px,1.62vh,17.5px)]",
             lit
               ? "border-accent bg-white text-accent-strong shadow-[0_0_0_3px_rgba(2,132,199,0.15)]"
               : anyLit
@@ -253,23 +255,44 @@ export function SkillsPage() {
               Point at a skill to see where I used it.
             </p>
           </div>
-          {reduced ? null : (
-            <div className="hidden items-center gap-2 lg:flex">
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted desk:text-[clamp(12px,1.6vh,17px)]" aria-live="polite">
-                <span className={cn("h-2 w-2 rounded-full", autoplay ? "bg-good" : "bg-slate-400")} aria-hidden="true" />
-                {autoplay ? "Playing" : userPaused ? "Paused" : "Paused while you look"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setUserPaused((value) => !value)}
-                aria-pressed={userPaused}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.10] bg-white/75 px-2.5 py-1 text-[13px] font-semibold text-ink-2 transition-colors hover:border-accent/40 hover:text-accent-strong desk:text-[clamp(12px,1.6vh,17px)]"
-              >
-                {userPaused ? <PlayIcon size={12} /> : <PauseIcon size={12} />}
-                {userPaused ? "Play" : "Pause"}
-              </button>
+          <div className="hidden min-w-0 items-center gap-3 lg:flex">
+            <div className="glass-soft flex min-h-[40px] w-[clamp(320px,34vw,620px)] items-center rounded-[14px] px-3 py-1.5 desk:min-h-[clamp(36px,5.2vh,60px)] desk:px-[clamp(10px,1.4vh,16px)]">
+              {noteTarget ? (
+                <p className="text-[13px] leading-snug text-ink-2 desk:text-[clamp(12px,1.55vh,16.5px)]">
+                  <span className="font-semibold text-ink">{noteTarget.name}.</span> {noteTarget.note}{" "}
+                  <a
+                    href={noteTarget.href}
+                    {...(noteTarget.external ? EXTERNAL : {})}
+                    className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-accent-strong hover:text-ink"
+                  >
+                    {noteTarget.external ? noteTarget.external.label : "Go to it"}
+                    <ArrowRightIcon size={13} />
+                  </a>
+                </p>
+              ) : (
+                <p className="text-[13px] leading-snug text-muted desk:text-[clamp(12px,1.55vh,16.5px)]">
+                  Point at a project, job or class to see its skills.
+                </p>
+              )}
             </div>
+            {reduced ? null : (
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted desk:text-[clamp(12px,1.6vh,17px)]" aria-live="polite">
+                  <span className={cn("h-2 w-2 rounded-full", autoplay ? "bg-good" : "bg-slate-400")} aria-hidden="true" />
+                  {autoplay ? "Playing" : userPaused ? "Paused" : "Paused while you look"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setUserPaused((value) => !value)}
+                  aria-pressed={userPaused}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.10] bg-white/75 px-2.5 py-1 text-[13px] font-semibold text-ink-2 transition-colors hover:border-accent/40 hover:text-accent-strong desk:text-[clamp(12px,1.6vh,17px)]"
+                >
+                  {userPaused ? <PlayIcon size={12} /> : <PauseIcon size={12} />}
+                  {userPaused ? "Play" : "Pause"}
+                </button>
+              </div>
           )}
+          </div>
         </div>
 
         <div
@@ -369,38 +392,22 @@ export function SkillsPage() {
 
           <div ref={channelRef} className="hidden lg:block" aria-hidden="true" />
 
-          <div className="relative z-[1] flex flex-col justify-center gap-3 desk:gap-[clamp(6px,1.4vh,18px)]">
+          <div className="relative z-[1] flex flex-col justify-center gap-3 desk:gap-[clamp(5px,1.1vh,16px)]">
             <div>
-              <h3 className="text-[13px] font-bold text-muted desk:text-[clamp(12px,1.55vh,17px)]">Projects</h3>
-              <ul className="mt-1.5 grid gap-1.5 desk:mt-[clamp(3px,0.6vh,8px)] desk:gap-[clamp(3px,0.55vh,8px)]" aria-label="Projects">
+              <h3 className="text-[13px] font-bold text-muted desk:text-[clamp(12px,1.5vh,16px)]">Projects</h3>
+              <ul className="mt-1 grid gap-1.5 desk:mt-[clamp(2px,0.5vh,7px)] desk:gap-[clamp(2px,0.42vh,7px)]" aria-label="Projects">
                 {projects.map(targetItem)}
               </ul>
             </div>
-            <div>
-              <h3 className="text-[13px] font-bold text-muted desk:text-[clamp(12px,1.55vh,17px)]">Work</h3>
-              <ul className="mt-1.5 grid gap-1.5 desk:mt-[clamp(3px,0.6vh,8px)] desk:gap-[clamp(3px,0.55vh,8px)]" aria-label="Work">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
+              <h3 className="text-[13px] font-bold text-muted desk:text-[clamp(12px,1.5vh,16px)]">Work</h3>
+              <h3 className="text-[13px] font-bold text-muted desk:text-[clamp(12px,1.5vh,16px)]">School</h3>
+              <ul className="mt-1 grid gap-1.5 desk:mt-[clamp(2px,0.5vh,7px)] desk:gap-[clamp(2px,0.42vh,7px)]" aria-label="Work">
                 {work.map(targetItem)}
               </ul>
-            </div>
-            <div className="glass-soft hidden min-h-[clamp(52px,8.4vh,96px)] rounded-[16px] px-3 py-2 lg:block desk:px-[clamp(10px,1.4vh,16px)] desk:py-[clamp(6px,1.1vh,12px)]">
-              {noteTarget ? (
-                <>
-                  <p className="text-[13px] leading-snug text-ink-2 desk:text-[clamp(12px,1.55vh,16.5px)]">
-                    <span className="font-semibold text-ink">{noteTarget.name}.</span> {noteTarget.note}
-                  </p>
-                  <a
-                    href={noteTarget.href}
-                    className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-accent-strong hover:text-ink desk:text-[clamp(12px,1.55vh,16.5px)]"
-                  >
-                    Go to it
-                    <ArrowRightIcon size={13} />
-                  </a>
-                </>
-              ) : (
-                <p className="text-[13px] leading-snug text-muted desk:text-[clamp(12px,1.55vh,16.5px)]">
-                  Point at a project or job to see its skills.
-                </p>
-              )}
+              <ul className="mt-1 grid self-center desk:mt-[clamp(2px,0.5vh,7px)]" aria-label="School">
+                {school.map(targetItem)}
+              </ul>
             </div>
           </div>
           <p className="sr-only" aria-live="polite">
