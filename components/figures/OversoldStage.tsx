@@ -27,23 +27,38 @@ const RELEASES = [
   { name: "2.19.0", lastUnit: 30, cart: 30 },
   { name: "2.21.2", lastUnit: 28, cart: 30 },
   { name: "2.22.0", lastUnit: 29, cart: 30 },
+  { name: "2.23.1", lastUnit: 30, cart: 30 },
 ];
-const FIX = { lastUnit: "#17420", cart: "#16961" };
+/** With a community fix: each bug's own fix on 2.22.0, then a contributor's combined fix on 2.23.1. */
+const FIXED_ROWS: Record<Scenario, { name: string; red: number }[]> = {
+  lastUnit: [
+    { name: "2.22.0 + fix #17420", red: 0 },
+    { name: "2.23.1 + combined fix", red: 0 },
+  ],
+  cart: [
+    { name: "2.22.0 + fix #16961", red: 0 },
+    { name: "2.23.1 + combined fix", red: 0 },
+  ],
+};
+/** Every dot in the tallest strip: four releases, 30 runs each. */
+const DOTS = RELEASES.length * 30;
 
 const RACE_REAL = 2600;
-const STRIP_STEP = 22;
+/** Fast enough that four rows fill a little sooner than three rows did at 22 ms a dot. */
+const STRIP_STEP = 15;
 const CART_LEN = 2600;
 
+/** Each strip stays up about a second once it fills, before the next run starts. */
 const A_START = 400;
 const A_STRIPS = A_START + RACE_REAL + 400;
 const B_AT = 6200;
 const B_START = B_AT + 400;
 const B_STRIPS = B_START + RACE_REAL + 300;
-const C_AT = 11000;
+const C_AT = 11400;
 const C_STRIPS = C_AT + CART_LEN + 200;
-const D_AT = 16000;
+const D_AT = 17000;
 const D_STRIPS = D_AT + CART_LEN + 200;
-const LOOP = 20500;
+const LOOP = 21700;
 
 type View = {
   scenario: Scenario;
@@ -105,24 +120,24 @@ function side(m: number, end: number, turnedAway: boolean): Side {
 function Phone({ name, s, pressed }: { name: string; s: Side; pressed: boolean }) {
   const away = s.done && s.turnedAway;
   return (
-    <div className="glass-soft flex w-[clamp(112px,30vw,150px)] shrink-0 flex-col items-center rounded-[18px] px-2 pb-2 pt-1.5 desk:w-[clamp(96px,14.5vh,190px)] desk:px-[clamp(6px,1vh,12px)] desk:pb-[clamp(5px,0.9vh,12px)]">
-      <p className="text-[12px] font-medium text-muted desk:text-[clamp(12px,1.45vh,15px)]">{name}</p>
-      <p className="mt-1 text-[12px] font-semibold text-ink desk:text-[clamp(12px,1.45vh,16px)]">1 left in stock</p>
+    <div className="glass-soft flex w-[clamp(112px,30vw,150px)] shrink-0 flex-col items-center rounded-[18px] px-2 pb-2 pt-1.5 desk:w-[clamp(96px,calc(var(--u)*14.5),190px)] desk:px-[clamp(6px,calc(var(--u)*1),12px)] desk:pb-[clamp(5px,calc(var(--u)*0.9),12px)]">
+      <p className="text-[12px] font-medium text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">{name}</p>
+      <p className="mt-1 text-[12px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]">1 left in stock</p>
       <div className="mt-1.5 grid w-full place-items-center text-center">
         <p
           aria-hidden={!s.done}
           className={cn(
-            "text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[clamp(12px,1.4vh,15px)]",
+            "text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
             away ? "text-bad-strong" : "text-good-strong",
             !s.done && "invisible"
           )}
         >
-          {away ? "Not enough stock available" : "Order confirmed"}, after {Math.round(s.end)} ms
+          {away ? "Not enough stock available" : "Order confirmed"}, after {Math.round(s.end)}&nbsp;ms
         </p>
         <span
           aria-hidden={s.done}
           className={cn(
-            "w-full rounded-xl px-2 py-1.5 text-[12px] font-semibold text-white transition-colors [grid-area:1/1] desk:py-[clamp(4px,0.85vh,10px)] desk:text-[clamp(12px,1.45vh,16px)]",
+            "w-full rounded-xl px-2 py-1.5 text-[12px] font-semibold text-white transition-colors [grid-area:1/1] desk:py-[clamp(4px,calc(var(--u)*0.85),10px)] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
             pressed ? "bg-accent-strong" : "bg-accent",
             s.done && "invisible"
           )}
@@ -139,7 +154,7 @@ function Box({ children, className }: { children: React.ReactNode; className?: s
   return (
     <div
       className={cn(
-        "glass-soft shrink-0 rounded-[14px] px-2.5 py-2 text-center text-[12.5px] font-semibold text-ink desk:px-[clamp(8px,1.3vh,16px)] desk:py-[clamp(5px,1.1vh,13px)] desk:text-[clamp(12px,1.55vh,17px)]",
+        "glass-soft shrink-0 rounded-[14px] px-2.5 py-2 text-center text-[12.5px] font-semibold text-ink desk:px-[clamp(8px,calc(var(--u)*1.3),16px)] desk:py-[clamp(5px,calc(var(--u)*1.1),13px)] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]",
         className
       )}
     >
@@ -176,7 +191,7 @@ function DbLabel({ text, tone, shake }: { text: string; tone: "plain" | "bad" | 
   return (
     <p
       className={cn(
-        "mt-1.5 rounded-xl border px-2.5 py-1 text-center text-[13px] font-bold transition-colors desk:px-[clamp(8px,1.3vh,16px)] desk:py-[clamp(3px,0.65vh,8px)] desk:text-[clamp(12px,1.7vh,19px)]",
+        "mt-1.5 rounded-xl border px-2.5 py-1 text-center text-[13px] font-bold transition-colors desk:px-[clamp(8px,calc(var(--u)*1.3),16px)] desk:py-[clamp(3px,calc(var(--u)*0.65),8px)] desk:text-[length:clamp(12px,calc(var(--u)*1.7),19px)]",
         tone === "bad"
           ? "border-red-400/60 bg-red-50 text-bad-strong"
           : tone === "good"
@@ -193,7 +208,7 @@ function DbLabel({ text, tone, shake }: { text: string; tone: "plain" | "bad" | 
 function Database({ label }: { label: React.ReactNode }) {
   return (
     <div className="flex shrink-0 flex-col items-center">
-      <div className="relative w-[clamp(84px,24vw,104px)] desk:w-[clamp(76px,11vh,140px)]">
+      <div className="relative w-[clamp(84px,24vw,104px)] desk:w-[clamp(76px,calc(var(--u)*11),140px)]">
         <svg viewBox="0 0 100 80" className="block w-full" aria-hidden="true">
           <path
             d="M6 14v48c0 7 19.7 12 44 12s44-5 44-12V14"
@@ -203,7 +218,7 @@ function Database({ label }: { label: React.ReactNode }) {
           />
           <ellipse cx="50" cy="14" rx="44" ry="10" fill="rgba(240,248,255,0.95)" stroke="rgba(20,48,74,0.28)" strokeWidth="1.5" />
         </svg>
-        <p className="absolute inset-x-0 top-[38%] px-1 text-center text-[12px] font-medium leading-tight text-ink-2 desk:text-[clamp(12px,1.4vh,15px)]">
+        <p className="absolute inset-x-0 top-[38%] px-1 text-center text-[12px] font-medium leading-tight text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
           Shared database
         </p>
       </div>
@@ -270,9 +285,9 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
   const done = p >= 0.8;
   return (
     <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center" aria-hidden="true">
-      <div className="glass-soft w-full max-w-[240px] shrink-0 rounded-[18px] px-3 py-2 desk:max-w-none desk:w-[clamp(170px,26vh,300px)] desk:px-[clamp(10px,1.5vh,18px)] desk:py-[clamp(6px,1.2vh,14px)]">
-        <p className="text-[12px] font-medium text-muted desk:text-[clamp(12px,1.45vh,15px)]">One shopper&apos;s cart</p>
-        <div className="mt-1 grid gap-0.5 text-[12.5px] text-ink desk:text-[clamp(12px,1.55vh,17px)]">
+      <div className="glass-soft w-full max-w-[240px] shrink-0 rounded-[18px] px-3 py-2 desk:max-w-none desk:w-[clamp(170px,calc(var(--u)*26),300px)] desk:px-[clamp(10px,calc(var(--u)*1.5),18px)] desk:py-[clamp(6px,calc(var(--u)*1.2),14px)]">
+        <p className="text-[12px] font-medium text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">One shopper&apos;s cart</p>
+        <div className="mt-1 grid gap-0.5 text-[12.5px] text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
           <p className="flex justify-between gap-2" style={{ opacity: line1 }}>
             <span>4 single widgets</span>
             <span className="tabular-nums text-muted">4</span>
@@ -289,16 +304,16 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
         <div className="mt-1.5 grid text-center">
           <p
             className={cn(
-              "text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[clamp(12px,1.4vh,15px)]",
+              "text-balance text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
               fixed ? "text-good-strong" : "text-bad-strong",
               !done && "invisible"
             )}
           >
-            {fixed ? "Not enough stock available" : "Order confirmed, after 140 ms"}
+            {fixed ? "Not enough stock available" : "Order confirmed, after 140\u00a0ms"}
           </p>
           <span
             className={cn(
-              "rounded-xl bg-accent px-2 py-1 text-[12px] font-semibold text-white [grid-area:1/1] desk:text-[clamp(12px,1.45vh,16px)]",
+              "rounded-xl bg-accent px-2 py-1 text-[12px] font-semibold text-white [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
               done && "invisible"
             )}
           >
@@ -324,37 +339,37 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
 
 function Strips({ scenario, fixed, filled }: { scenario: Scenario; fixed: boolean; filled: number }) {
   const rows = fixed
-    ? [{ name: `2.22.0 + fix ${FIX[scenario]}`, red: 0 }]
+    ? FIXED_ROWS[scenario]
     : RELEASES.map((release) => ({ name: release.name, red: scenario === "lastUnit" ? release.lastUnit : release.cart }));
   const title =
     scenario === "lastUnit"
       ? fixed
-        ? "Last unit sold twice, with its community fix"
+        ? "Last unit sold twice, with a community fix"
         : "Last unit sold twice, 30 runs per Medusa release"
       : fixed
-        ? "Cart of 8 accepted, with its community fix"
+        ? "Cart of 8 accepted, with a community fix"
         : "Cart of 8 accepted with 6 in stock, 30 runs per Medusa release";
   return (
     <div className="min-w-0">
-      <p className="text-[12.5px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">{title}</p>
-      <ul className="mt-1 grid gap-1 desk:gap-[clamp(2px,0.5vh,6px)]">
+      <p className="text-[12.5px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">{title}</p>
+      <ul className="mt-1 grid gap-1 desk:gap-[clamp(2px,calc(var(--u)*0.5),6px)]">
         {rows.map((row, r) => (
           <li
             key={row.name}
             className={cn(
-              "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-[12.5px] desk:text-[clamp(12px,1.5vh,16px)]",
+              "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-[12.5px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
               fixed ? "sm:grid-cols-[13.5em_minmax(0,auto)_auto]" : "sm:grid-cols-[8.6em_minmax(0,auto)_auto]"
             )}
           >
             <span className="truncate text-ink-2">Medusa {row.name}</span>
-            <span className="order-last col-span-2 flex flex-wrap gap-[3px] sm:order-none sm:col-span-1 desk:gap-[clamp(2px,0.35vh,4px)]" aria-hidden="true">
+            <span className="order-last col-span-2 flex flex-wrap gap-[3px] sm:order-none sm:col-span-1 desk:gap-[clamp(2px,calc(var(--u)*0.35),4px)]" aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => {
                 const index = r * 30 + i;
                 return (
                   <span
                     key={i}
                     className={cn(
-                      "block h-[7px] w-[7px] rounded-full desk:h-[clamp(6px,1vh,12px)] desk:w-[clamp(6px,1vh,12px)]",
+                      "block h-[7px] w-[7px] rounded-full desk:h-[clamp(6px,calc(var(--u)*1),12px)] desk:w-[clamp(6px,calc(var(--u)*1),12px)]",
                       index >= filled ? "bg-slate-900/[0.09]" : i < row.red ? "bg-bad" : fixed ? "bg-good" : "bg-accent"
                     )}
                   />
@@ -393,7 +408,7 @@ export function OversoldStage({ onLit, api }: StageProps) {
       fixed,
       m: manual && scenario === "lastUnit" ? manual.m0 : max,
       cart: 1,
-      strips: 90,
+      strips: DOTS,
       playing: false,
       lit: -1,
     };
@@ -406,7 +421,7 @@ export function OversoldStage({ onLit, api }: StageProps) {
       fixed: manual.fixed,
       m,
       cart: manual.scenario === "cart" ? clamp01((t - manual.at) / CART_LEN) : 0,
-      strips: 90,
+      strips: DOTS,
       playing: manual.playing && t < manualUntil(manual) - 50,
       lit: manual.card ?? (manual.fixed ? 2 : 1),
     };
@@ -482,16 +497,16 @@ export function OversoldStage({ onLit, api }: StageProps) {
         <span className="flex-1" />
         <TwoWaySwitch
           off="As released"
-          on="With its community fix"
+          on="With a community fix"
           checked={view.fixed}
           onChange={(fixed) => choose(view.scenario, fixed)}
         />
       </StageHeader>
 
-      <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 px-3 pb-3 pt-2 desk:gap-[clamp(6px,1.3vh,18px)] desk:px-[clamp(12px,1.8vh,24px)] desk:pb-[clamp(8px,1.4vh,18px)] desk:pt-[clamp(6px,1vh,12px)]">
+      <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 px-3 pb-3 pt-2 desk:gap-[clamp(6px,calc(var(--u)*1.3),18px)] desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:pb-[clamp(8px,calc(var(--u)*1.4),18px)] desk:pt-[clamp(6px,calc(var(--u)*1),12px)]">
         {view.scenario === "lastUnit" ? (
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-2 desk:gap-[clamp(6px,1vh,12px)]">
+            <div className="flex items-center gap-2 desk:gap-[clamp(6px,calc(var(--u)*1),12px)]">
               {reduced ? null : (
                 <>
                   <SmallButton onClick={togglePlay} label={view.playing ? "Pause the race" : "Play the race"}>
@@ -523,11 +538,11 @@ export function OversoldStage({ onLit, api }: StageProps) {
                 }
                 className="race-scrubber min-w-0 flex-1"
               />
-              <span className="w-[5.2em] shrink-0 text-right text-[13px] font-bold tabular-nums text-ink desk:text-[clamp(12px,1.6vh,17px)]">
+              <span className="w-[5.2em] shrink-0 text-right text-[13px] font-bold tabular-nums text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">
                 {view.m.toFixed(1)} ms
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[12px] font-medium text-accent-strong desk:text-[clamp(12px,1.4vh,15px)]">
+            <div className="flex justify-between gap-3 text-[12px] font-medium text-accent-strong desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
               <span>{marks.left ?? ""}</span>
               <span className="text-right">{marks.right}</span>
             </div>
@@ -540,7 +555,7 @@ export function OversoldStage({ onLit, api }: StageProps) {
                 Replay
               </SmallButton>
             )}
-            <p className="text-[12.5px] text-ink-2 desk:text-[clamp(12px,1.55vh,17px)]">
+            <p className="text-[12.5px] text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
               One checkout, with nothing else happening at the same time.
             </p>
           </div>

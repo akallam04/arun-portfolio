@@ -13,7 +13,7 @@ export const PROFILE = {
   availability: "Open to new grad SWE and AI roles. Graduating in May 2027.",
   open: "Open to new grad SWE and AI roles",
   school: "CS @ Arizona State '27",
-  jobTitle: "Software Engineer (Capstone)",
+  jobTitle: "Software Engineer",
   employer: "ProfessorDM Technologies Inc.",
 } as const;
 
@@ -21,7 +21,7 @@ export const HOME = {
   hello: "Hi, I'm",
   first: "Arun",
   last: "Kallam",
-  role: "Software Engineer (Capstone) at ProfessorDM",
+  role: "Software Engineer at ProfessorDM",
   lede: "I build AI agents and test whether they really work.",
   status: {
     title: "Class of 2027, Arizona State",
@@ -118,7 +118,7 @@ export const OVERSOLD: MainProject = {
   repo: "oversold",
   name: "Oversold",
   subtitle: "Race-condition tester for e-commerce checkouts",
-  built: "Built Oct to Nov 2026",
+  built: "Built Oct to Dec 2026",
   hook: "Tests whether a store can sell more than it has in stock.",
   links: [
     {
@@ -140,22 +140,22 @@ export const OVERSOLD: MainProject = {
   ],
   stageLabel: "Two oversell bugs, replayed from saved runs",
   stageSummary:
-    "Two scenarios from saved runs. Last unit, two servers: a shop has 1 item left. Shopper A and Shopper B send Place order to two servers within 0.01 ms of each other, and both get Order confirmed at 127 ms, so the shared database ends with 2 orders for 1 item. As released, this happened in 30 of 30 runs on Medusa 2.19.0, 28 of 30 on 2.21.2 and 29 of 30 on 2.22.0. With community fix #17420, 0 of 30. Multi-line cart: a cart needing 8 units with 6 in stock was accepted in 30 of 30 runs on each release. With community fix #16961, 0 of 30.",
+    "Two scenarios from saved runs. Last unit, two servers: a shop has 1 item left. Shopper A and Shopper B send Place order to two servers within 0.01 ms of each other, and both get Order confirmed at 127 ms, so the shared database ends with 2 orders for 1 item. As released, this happened in 30 of 30 runs on Medusa 2.19.0, 28 of 30 on 2.21.2, 29 of 30 on 2.22.0 and 30 of 30 on 2.23.1. With community fix #17420 on 2.22.0, 0 of 30. Multi-line cart: a cart needing 8 units with 6 in stock was accepted in 30 of 30 runs on each release. With community fix #16961 on 2.22.0, 0 of 30. A contributor's combined fix took both to 0 of 30 on 2.23.1, and no check failed in any of its 450 runs.",
   cards: [
     {
       label: "Jepsen-style Go harness",
-      value: "3,120",
+      value: "4,020",
       text: "runs, all rechecked in CI. It races concurrent checkouts on local Medusa copies and checks every request and database row.",
     },
     {
       label: "Reproduced two unfixed oversell bugs",
-      value: "87 of 90",
-      text: "runs where two servers sold the last unit twice with the default in-memory lock. A multi-line cart oversold in 30 of 30 runs on each of three Medusa releases.",
+      value: "117 of 120",
+      text: "runs where two servers sold the last unit twice with the default in-memory lock. A multi-line cart oversold in 30 of 30 runs on each of four Medusa releases.",
     },
     {
-      label: "Verified two unmerged community fixes",
-      value: "0 of 30",
-      text: "Built from each PR's source, each took its own bug to 0 of 30. Neither fixes both.",
+      label: "Verified three unmerged community fixes",
+      value: "0 failed checks",
+      text: "in 450 runs with a contributor's combined fix, shared for testing with Oversold. It stopped both bugs, while the other two fixes stopped only their own bug. All three were built from source.",
     },
   ],
   tech: ["Go", "PostgreSQL", "Redis", "Docker"],
@@ -306,11 +306,11 @@ export type Job = {
   lines: string[];
 };
 
-/** Newest first. The resume has the capstone and BYLD; LinkedIn also keeps Food Forest AI and Prodigy InfoTech. */
+/** Newest first. The resume has ProfessorDM and BYLD; LinkedIn also keeps Food Forest AI and Prodigy InfoTech. */
 export const EXPERIENCE: Job[] = [
   {
     id: "professordm",
-    role: "Software Engineer (Capstone)",
+    role: "Software Engineer",
     company: "ProfessorDM Technologies Inc.",
     place: "Tempe, AZ",
     dates: "Aug 2026 to Present",
@@ -430,7 +430,7 @@ export const SKILL_TARGETS: SkillTargetInfo[] = [
     note: "This portfolio, in Next.js, React and TypeScript.",
     external: { label: "See the code" },
   },
-  { id: "professordm", name: "ProfessorDM", kind: "work", href: "#experience", note: "Software Engineer (Capstone), Aug 2026 to Present." },
+  { id: "professordm", name: "ProfessorDM", kind: "work", href: "#experience", note: "Software Engineer, Aug 2026 to Present." },
   { id: "byld", name: "BYLD Commerce", kind: "work", href: "#experience", note: "Web Development Intern, Jun 2026 to Aug 2026." },
   { id: "foodforest", name: "Food Forest AI", kind: "work", href: "#experience", note: "Junior Data Analyst, Jun 2025 to Jul 2025." },
   { id: "prodigy", name: "Prodigy InfoTech", kind: "work", href: "#experience", note: "Full-Stack Web Development Intern, Sep 2024 to Oct 2024." },
@@ -543,28 +543,30 @@ export const EDUCATION = {
   graduation: "May 2027",
 } as const;
 
-/** The resume's 8 courses first, in its order, then the others already on the site. */
-export const COURSES: string[] = [
-  "Data Structures & Algorithms",
-  "Object-Oriented Programming",
-  "Operating Systems",
-  "Database Management",
-  "Software Engineering",
-  "Intro to AI",
-  "Foundations of Machine Learning",
-  "Probability & Statistics",
-  "Applied Linear Algebra",
-  "Information Assurance",
-  "Foundations of Data Visualization",
-  "Principles of Programming Languages",
-  "Principles of Mobile Application Development",
-  "Human-Computer Interaction",
+/** All 14 courses by theme. In each group the resume's courses come first, in the resume's order. */
+export const COURSEWORK: { name: string; courses: string[] }[] = [
+  {
+    name: "Software development",
+    courses: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Software Engineering",
+      "Principles of Programming Languages",
+      "Principles of Mobile Application Development",
+      "Human-Computer Interaction",
+    ],
+  },
+  {
+    name: "AI and ML",
+    courses: ["Intro to AI", "Foundations of Machine Learning", "Probability & Statistics", "Applied Linear Algebra"],
+  },
+  {
+    name: "Systems and data",
+    courses: ["Operating Systems", "Database Management", "Information Assurance", "Foundations of Data Visualization"],
+  },
 ];
-
-export const RESUME_COURSES = 8;
 
 export const BEYOND_CLASS = {
   title: "Beyond class",
   text: "Hacktoberfest Hack Day Tempe x sunhacks, Oct 2026. Built OpenAutodata with a team of four. I led the Snowflake data work.",
-  certification: "Certification: AI Fluency: Framework & Foundations",
 } as const;

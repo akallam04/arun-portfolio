@@ -3,6 +3,10 @@
 @custom-variant desk (@media (min-width: 1024px) and (min-height: 600px));
 @custom-variant short (@media (min-width: 1024px) and (min-height: 600px) and (max-height: 760px));
 @custom-variant roomy (@media (min-width: 1024px) and (min-height: 900px));
+/* Desktops under 1280 px wide or 640 px tall: the densest pages tighten their spacing so they still fit one screen. */
+@custom-variant tight (@media (min-width: 1024px) and (min-height: 600px) and ((max-width: 1279.98px) or (max-height: 640px)));
+/* The smallest desktops, about 1024x600 to 1200x680: Experience moves its timeline up beside the heading. */
+@custom-variant cramped (@media (min-width: 1024px) and (min-height: 600px) and (max-width: 1199.98px) and (max-height: 679.98px));
 
 @theme {
   --color-ink: #14304a;
@@ -46,6 +50,8 @@
     --px: clamp(56px, 5vw, 132px);
     --page-top: calc(var(--nav-top) + var(--nav-h) + clamp(14px, 2.6vh, 40px));
     --page-bottom: clamp(16px, 3vh, 44px);
+    /* A size unit that follows the height on wide screens and the width on narrow ones (1024x768), so pages scale down instead of spilling. */
+    --u: min(1vh, 0.58vw);
   }
 
   html {

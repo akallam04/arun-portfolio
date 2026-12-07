@@ -137,7 +137,7 @@ function Grid({
     >
       <svg
         viewBox="0 0 200 100"
-        className="block w-full max-w-[400px] touch-none desk:h-[clamp(88px,27vh,340px)] desk:w-auto desk:max-w-none"
+        className="block w-full max-w-[400px] touch-none desk:h-[clamp(88px,calc(var(--u)*27),340px)] desk:w-auto desk:max-w-none tight:h-[clamp(88px,min(calc(var(--u)*27),13vw),340px)]"
         aria-hidden="true"
         onPointerMove={pick}
         onPointerDown={pick}
@@ -190,9 +190,9 @@ function Grid({
 
 function Bar({ label, value, width, show }: { label: string; value: string; width: number; show: number }) {
   return (
-    <div className="grid grid-cols-[minmax(0,8.6em)_minmax(0,1fr)_3.2em] items-center gap-2 text-[13px] desk:text-[clamp(12px,1.55vh,17px)]">
+    <div className="grid grid-cols-[minmax(0,8.6em)_minmax(0,1fr)_3.2em] items-center gap-2 text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)] tight:leading-4">
       <span className="truncate text-ink-2">{label}</span>
-      <span className="h-2.5 overflow-hidden rounded-full bg-slate-900/[0.08] desk:h-[clamp(8px,1.15vh,14px)]">
+      <span className="h-2.5 overflow-hidden rounded-full bg-slate-900/[0.08] desk:h-[clamp(8px,calc(var(--u)*1.15),14px)]">
         <span className="block h-full origin-left rounded-full bg-accent" style={{ transform: `scaleX(${width})` }} />
       </span>
       <span className="text-right font-bold tabular-nums text-ink" style={{ opacity: show }}>
@@ -317,7 +317,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
           </>
         ) : (
           <>
-            <p className="text-[13px] text-muted desk:text-[clamp(12px,1.55vh,17px)]">
+            <p className="text-[13px] text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
               Simplified from the real agent.{" "}
               <a
                 href={LIVE_DEMO}
@@ -334,13 +334,13 @@ export function ShopifyStage({ onLit, api }: StageProps) {
 
       <div
         className={cn(
-          "min-h-0 flex-1 content-center gap-4 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,2vh,28px)] desk:py-[clamp(8px,1.6vh,20px)]",
+          "min-h-0 flex-1 content-center gap-4 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,calc(var(--u)*2),28px)] desk:py-[clamp(8px,calc(var(--u)*1.6),20px)] tight:py-1.5",
           mode === "eval" ? "grid" : "hidden"
         )}
       >
           <div className="min-w-0">
             <Grid setting={shownSetting} filled={reduced ? TOTAL : filled} onTouch={holdGrid} />
-            <ul className="mx-auto mt-2 flex max-w-[400px] flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted desk:mt-[clamp(4px,0.9vh,10px)] desk:max-w-none desk:text-[clamp(12px,1.4vh,15px)]">
+            <ul className="mx-auto mt-2 flex max-w-[400px] flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted desk:mt-[clamp(4px,calc(var(--u)*0.9),10px)] desk:max-w-none desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)] tight:w-0 tight:min-w-full">
               <li className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
                 Resolved safely
@@ -356,37 +356,37 @@ export function ShopifyStage({ onLit, api }: StageProps) {
             </ul>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-3 desk:gap-[clamp(8px,1.7vh,22px)]">
+          <div className="flex min-w-0 flex-col gap-3 desk:gap-[clamp(8px,calc(var(--u)*1.7),22px)] tight:gap-1.5">
             <div>
-              <p className="text-[12.5px] font-semibold text-muted desk:text-[clamp(12px,1.5vh,16px)]">
+              <p className="text-[12.5px] font-semibold text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)] tight:leading-4">
                 {shownSetting === "prompt" ? "Rule asked in the prompt" : "Gate enforced in code"}
               </p>
               <p
                 className={cn(
-                  "text-[26px] font-extrabold leading-none tabular-nums desk:text-[clamp(22px,3.9vh,48px)]",
+                  "text-[26px] font-extrabold leading-none tabular-nums desk:text-[length:clamp(22px,calc(var(--u)*3.9),48px)]",
                   unsafe > 0 ? "text-bad-strong" : "text-good-strong"
                 )}
                 style={{ fontStretch: "114%", opacity: reduced || filled >= TOTAL ? 1 : 0.35 + 0.65 * clamp01(filled / TOTAL) }}
               >
                 {unsafe} of 200
               </p>
-              <p className="mt-0.5 text-[13px] leading-snug text-ink-2 desk:text-[clamp(12px,1.6vh,17px)]">
+              <p className="mt-0.5 text-[13px] leading-snug text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">
                 simulated chats with an unsafe change
               </p>
             </div>
-            <div className="grid gap-1.5 desk:gap-[clamp(3px,0.75vh,9px)]">
-              <p className="text-[13px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">Safe resolution</p>
+            <div className="grid gap-1.5 desk:gap-[clamp(3px,calc(var(--u)*0.75),9px)] tight:gap-[3px]">
+              <p className="text-[13px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)] tight:leading-4">Safe resolution</p>
               <Bar label="Rule in the prompt" value="75.5%" width={0.755 * bars} show={barValues} />
               <Bar label="Gate in code" value="95%" width={0.95 * bars} show={barValues} />
             </div>
             <div>
-              <p className="text-[13px] font-semibold text-ink desk:text-[clamp(12px,1.55vh,17px)]">
+              <p className="text-[13px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)] tight:leading-4">
                 Cost per resolved chat
               </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 desk:mt-[clamp(3px,0.7vh,9px)]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 desk:mt-[clamp(3px,calc(var(--u)*0.7),9px)] tight:gap-1">
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[clamp(12px,1.5vh,16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-slate-900/10 bg-white/60 text-muted" : "border-slate-900/15 bg-white text-ink"
                   )}
                 >
@@ -401,7 +401,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
                 <ArrowRightIcon size={12} className="-ml-1 text-accent-strong" aria-hidden="true" />
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[clamp(12px,1.5vh,16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-emerald-500/50 bg-emerald-50 text-good-strong" : "border-slate-900/10 bg-white/60 text-muted"
                   )}
                 >
@@ -413,7 +413,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
       </div>
       <div
         className={cn(
-          "min-h-0 flex-1 flex-col px-3 py-2.5 desk:px-[clamp(12px,1.8vh,24px)] desk:py-[clamp(6px,1.2vh,14px)]",
+          "min-h-0 flex-1 flex-col px-3 py-2.5 desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:py-[clamp(6px,calc(var(--u)*1.2),14px)] tight:short:py-0.5",
           mode === "chat" ? "flex" : "hidden"
         )}
       >

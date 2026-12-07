@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { PauseIcon, PlayIcon } from "../icons";
 import { cn } from "@/lib/cn";
 
-const TEXT = "text-[13px] desk:text-[clamp(12px,1.6vh,17px)]";
+const TEXT = "text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]";
 
 export function Segmented<T extends string>({
   label,
@@ -32,7 +32,7 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "whitespace-nowrap rounded-[10px] px-2.5 py-1 font-semibold transition-colors desk:px-[clamp(8px,1.2vh,14px)] desk:py-[clamp(3px,0.6vh,7px)]",
+              "whitespace-nowrap rounded-[10px] px-2.5 py-1 font-semibold transition-colors desk:px-[clamp(8px,calc(var(--u)*1.2),14px)] desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
               TEXT,
               active ? "bg-white text-accent-strong shadow-[0_2px_10px_rgba(30,80,150,0.14)]" : "text-ink-2 hover:text-ink"
             )}
@@ -64,7 +64,7 @@ export function TwoWaySwitch({
       aria-label={on}
       onClick={() => onChange(!checked)}
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/[0.10] bg-white/55 px-2.5 py-1 font-semibold transition-colors hover:border-accent/40 desk:py-[clamp(3px,0.6vh,7px)]",
+        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/[0.10] bg-white/55 px-2.5 py-1 font-semibold transition-colors hover:border-accent/40 desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
         TEXT
       )}
     >
@@ -110,7 +110,7 @@ export function SmallButton({
       aria-pressed={pressed}
       aria-label={label}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1 font-semibold transition-colors desk:py-[clamp(3px,0.6vh,7px)]",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1 font-semibold transition-colors desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
         TEXT,
         pressed
           ? "border-accent bg-accent text-white"
@@ -134,7 +134,7 @@ export function PlayPause({ paused, onClick }: { paused: boolean; onClick: () =>
 
 export function StageHeader({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.06] px-3 py-2.5 desk:gap-[clamp(6px,1vh,12px)] desk:px-[clamp(12px,1.8vh,24px)] desk:py-[clamp(7px,1.2vh,14px)]">
+    <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.06] px-3 py-2.5 desk:gap-[clamp(6px,calc(var(--u)*1),12px)] desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:py-[clamp(7px,calc(var(--u)*1.2),14px)] tight:short:py-[5px]">
       {children}
     </div>
   );

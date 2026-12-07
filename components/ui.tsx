@@ -63,7 +63,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] leading-5 text-ink-2 desk:text-[clamp(12px,1.55vh,16px)]",
+        "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] leading-5 text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),16px)] tight:px-2 tight:py-px tight:leading-[18px]",
         className
       )}
     >
@@ -96,7 +96,7 @@ export function IconLinkButton({
     <a
       href={href}
       {...EXTERNAL}
-      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/60 px-3 py-2 text-[14px] font-semibold text-ink shadow-[0_6px_18px_rgba(30,80,150,0.08)] transition-colors hover:border-accent/40 hover:bg-white/85 hover:text-accent-strong desk:px-[clamp(10px,1.3vh,16px)] desk:py-[clamp(6px,1vh,11px)] desk:text-[clamp(13px,1.6vh,17px)]"
+      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/60 px-3 py-2 text-[14px] font-semibold text-ink shadow-[0_6px_18px_rgba(30,80,150,0.08)] transition-colors hover:border-accent/40 hover:bg-white/85 hover:text-accent-strong desk:px-[clamp(10px,calc(var(--u)*1.3),16px)] desk:py-[clamp(6px,calc(var(--u)*1),11px)] desk:text-[length:clamp(13px,calc(var(--u)*1.6),17px)]"
     >
       <span className="text-accent-strong" aria-hidden="true">
         {LINK_ICONS[icon]}

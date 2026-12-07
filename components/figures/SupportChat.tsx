@@ -433,7 +433,7 @@ function Bubble({
             key={text}
             aria-hidden={i !== active}
             className={cn(
-              "rounded-2xl px-3.5 py-2 text-[14px] leading-snug [grid-area:1/1] desk:px-[clamp(12px,1.6vh,22px)] desk:py-[clamp(6px,1vh,13px)] desk:text-[clamp(13px,1.85vh,23px)] short:py-[4px]",
+              "rounded-2xl px-3.5 py-2 text-[14px] leading-snug [grid-area:1/1] desk:px-[clamp(12px,calc(var(--u)*1.6),22px)] desk:py-[clamp(6px,calc(var(--u)*1),13px)] desk:text-[length:clamp(13px,calc(var(--u)*1.85),23px)] short:py-[4px] tight:short:py-[3px] tight:short:text-[12px] tight:short:leading-[1.3]",
               from === "customer"
                 ? "rounded-br-md bg-accent text-white"
                 : "rounded-bl-md border border-slate-900/[0.08] bg-white/90 text-ink",
@@ -491,14 +491,14 @@ export function SupportChat({
       >
         {embedded ? null : (
           <div className="flex items-center gap-2 pb-1.5">
-            <span className="text-[14px] font-bold text-ink desk:text-[clamp(13px,1.75vh,19px)]">Support chat</span>
+            <span className="text-[14px] font-bold text-ink desk:text-[length:clamp(13px,calc(var(--u)*1.75),19px)]">Support chat</span>
             <span className="ml-auto" />
             {reduced ? null : <PauseButton paused={paused} onClick={togglePause} />}
           </div>
         )}
 
-        <div className="flex flex-1 flex-col justify-between gap-3 desk:gap-[clamp(6px,1.5vh,20px)] short:gap-1.5">
-          <ol className="flex flex-col gap-2 desk:gap-[clamp(4px,0.8vh,12px)]" style={{ opacity: 1 - f.fade }}>
+        <div className="flex flex-1 flex-col justify-between gap-3 desk:gap-[clamp(6px,calc(var(--u)*1.5),20px)] short:gap-1.5 tight:short:gap-1">
+          <ol className="flex flex-col gap-2 desk:gap-[clamp(4px,calc(var(--u)*0.8),12px)] tight:short:gap-0.5" style={{ opacity: 1 - f.fade }}>
             <Bubble from="customer" show={f.showAsk} variants={[ASK]} />
             <Bubble from="agent" show={f.showAgentAsk} variants={[AGENT_ASK]} />
             <li
@@ -517,7 +517,7 @@ export function SupportChat({
                       tabIndex={f.showChips ? 0 : -1}
                       onClick={() => choose(chip.choice)}
                       className={cn(
-                        "rounded-xl border px-2.5 py-1.5 text-[13px] font-semibold transition-colors desk:px-[clamp(10px,1.2vh,16px)] desk:py-[clamp(6px,0.9vh,11px)] desk:text-[clamp(12px,1.7vh,20px)] short:py-[4px]",
+                        "rounded-xl border px-2.5 py-1.5 text-[13px] font-semibold transition-colors desk:px-[clamp(10px,calc(var(--u)*1.2),16px)] desk:py-[clamp(6px,calc(var(--u)*0.9),11px)] desk:text-[length:clamp(12px,calc(var(--u)*1.7),20px)] short:py-[4px] tight:short:py-[3px] tight:short:leading-4",
                         pressed
                           ? "border-accent bg-accent text-white"
                           : interactive
@@ -546,7 +546,7 @@ export function SupportChat({
           </ol>
 
           <div>
-            <div className="mb-1.5 grid text-[13px] text-muted desk:text-[clamp(12px,1.6vh,19px)]">
+            <div className="mb-1.5 grid text-[13px] text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.6),19px)] tight:short:mb-1 tight:short:leading-4">
               {CAPTION_TEXTS.map((text) => {
                 const current = f.waiting ? "Pick a reply to try it" : f.caption;
                 return (
@@ -560,7 +560,7 @@ export function SupportChat({
               <Trace
                 layout={WIDE}
                 f={wide}
-                className="hidden h-auto w-full sm:block desk:h-[clamp(88px,15vh,150px)] desk:w-auto desk:max-w-full"
+                className="hidden h-auto w-full sm:block desk:h-[clamp(88px,calc(var(--u)*15),150px)] desk:w-auto desk:max-w-full"
                 onTip={setTip}
               />
               <Trace layout={NARROW} f={narrow} className="block w-full sm:hidden" onTip={setTip} />

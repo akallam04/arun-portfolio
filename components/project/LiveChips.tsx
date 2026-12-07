@@ -2,14 +2,14 @@ import type { RepoStatus } from "@/lib/github";
 import { cn, EXTERNAL } from "@/lib/cn";
 
 const CHIP =
-  "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] font-medium text-ink-2 desk:text-[clamp(12px,1.55vh,16px)]";
+  "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] font-medium text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),16px)] tight:px-2 tight:py-px tight:leading-[18px]";
 
 export function LiveChips({ status, label }: { status?: RepoStatus; label: string }) {
   if (!status) return null;
   const { release, ci } = status;
   if (!release && !ci) return null;
   return (
-    <ul className="flex flex-wrap items-center gap-2" aria-label={`${label} on GitHub`}>
+    <ul className="flex flex-wrap items-center gap-2 tight:gap-1" aria-label={`${label} on GitHub`}>
       {release ? (
         <li>
           <a href={release.url} {...EXTERNAL} className={cn(CHIP, "hover:text-ink")}>
