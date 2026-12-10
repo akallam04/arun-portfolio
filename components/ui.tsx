@@ -96,7 +96,7 @@ export function IconLinkButton({
     <a
       href={href}
       {...EXTERNAL}
-      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/60 px-3 py-2 text-[14px] font-semibold text-ink shadow-[0_6px_18px_rgba(30,80,150,0.08)] transition-colors hover:border-accent/40 hover:bg-white/85 hover:text-accent-strong desk:px-[clamp(10px,calc(var(--u)*1.3),16px)] desk:py-[clamp(6px,calc(var(--u)*1),11px)] desk:text-[length:clamp(13px,calc(var(--u)*1.6),17px)]"
+      className="inline-flex items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/60 px-3 py-2 text-[14px] font-semibold text-ink shadow-[0_6px_18px_rgba(30,80,150,0.08)] transition-colors hover:border-accent/40 hover:bg-white/85 hover:text-accent-strong max-sm:min-h-11 max-sm:gap-1.5 max-sm:px-2.5 max-sm:py-0 desk:px-[clamp(10px,calc(var(--u)*1.3),16px)] desk:py-[clamp(6px,calc(var(--u)*1),11px)] desk:text-[length:clamp(13px,calc(var(--u)*1.6),17px)]"
     >
       <span className="text-accent-strong" aria-hidden="true">
         {LINK_ICONS[icon]}

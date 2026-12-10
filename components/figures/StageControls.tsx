@@ -21,7 +21,7 @@ export function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex shrink-0 rounded-xl border border-slate-900/[0.10] bg-white/55 p-0.5"
+      className="inline-flex shrink-0 rounded-xl border border-slate-900/[0.10] bg-white/55 p-0.5 max-sm:flex max-sm:w-full max-sm:p-0"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -32,7 +32,7 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "whitespace-nowrap rounded-[10px] px-2.5 py-1 font-semibold transition-colors desk:px-[clamp(8px,calc(var(--u)*1.2),14px)] desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
+              "whitespace-nowrap rounded-[10px] px-2.5 py-1 font-semibold transition-colors max-sm:min-h-11 max-sm:min-w-0 max-sm:flex-1 max-sm:border-[3px] max-sm:border-transparent max-sm:bg-clip-padding max-sm:px-1.5 max-sm:py-0 max-sm:text-[14px] max-sm:leading-tight max-sm:whitespace-normal desk:px-[clamp(8px,calc(var(--u)*1.2),14px)] desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
               TEXT,
               active ? "bg-white text-accent-strong shadow-[0_2px_10px_rgba(30,80,150,0.14)]" : "text-ink-2 hover:text-ink"
             )}
@@ -64,7 +64,7 @@ export function TwoWaySwitch({
       aria-label={on}
       onClick={() => onChange(!checked)}
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/[0.10] bg-white/55 px-2.5 py-1 font-semibold transition-colors hover:border-accent/40 desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
+        "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-900/[0.10] bg-white/55 px-2.5 py-1 font-semibold transition-colors hover:border-accent/40 max-sm:min-h-11 max-sm:min-w-0 max-sm:flex-1 max-sm:shrink max-sm:justify-center max-sm:whitespace-normal max-sm:py-1 max-sm:leading-tight desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
         TEXT
       )}
     >
@@ -110,7 +110,7 @@ export function SmallButton({
       aria-pressed={pressed}
       aria-label={label}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1 font-semibold transition-colors desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1 font-semibold transition-colors max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center max-sm:px-3 desk:py-[clamp(3px,calc(var(--u)*0.6),7px)]",
         TEXT,
         pressed
           ? "border-accent bg-accent text-white"
@@ -127,7 +127,7 @@ export function PlayPause({ paused, onClick }: { paused: boolean; onClick: () =>
   return (
     <SmallButton onClick={onClick}>
       {paused ? <PlayIcon size={12} /> : <PauseIcon size={12} />}
-      {paused ? "Play" : "Pause"}
+      <span className="max-sm:sr-only">{paused ? "Play" : "Pause"}</span>
     </SmallButton>
   );
 }

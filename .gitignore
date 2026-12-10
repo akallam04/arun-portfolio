@@ -42,8 +42,5 @@ yarn-error.log*
 next-env.d.ts
 
 # local tooling
-.claude/*
-!.claude/skills/
-!.claude/settings.json
 # Playwright CLI output (may contain credentials)
 .playwright-cli/

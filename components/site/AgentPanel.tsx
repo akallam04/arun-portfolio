@@ -277,7 +277,7 @@ export function AgentPanel({
             }}
             placeholder="Ask about my projects, skills or experience"
             disabled={left <= 0}
-            className="min-h-[52px] flex-1 resize-none rounded-xl border border-slate-900/[0.12] bg-white/85 px-3 py-2 text-[15px] text-ink outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25"
+            className="min-h-[52px] flex-1 resize-none rounded-xl border border-slate-900/[0.12] bg-white/85 px-3 py-2 text-[15px] text-ink outline-none placeholder:text-muted max-sm:text-[16px] focus:border-accent focus:ring-2 focus:ring-accent/25"
           />
           <button
             type="submit"

@@ -27,6 +27,10 @@ export function useReducedMotion() {
   return useMedia("(prefers-reduced-motion: reduce)", false);
 }
 
+export function usePhone() {
+  return useMedia("(max-width: 639.98px)", false);
+}
+
 function subscribeVisibility(onChange: () => void) {
   document.addEventListener("visibilitychange", onChange);
   return () => document.removeEventListener("visibilitychange", onChange);

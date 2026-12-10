@@ -36,6 +36,7 @@ const TIPS: Partial<Record<NodeId, string>> = {
 type Layout = {
   w: number;
   h: number;
+  font: number;
   nodes: Record<NodeId, { x: number; y: number; w: number; label: string }>;
   edges: Record<EdgeId, Pt[]>;
   ask: Pt[][];
@@ -48,6 +49,7 @@ const NODE_H = 26;
 const WIDE: Layout = {
   w: 480,
   h: 92,
+  font: 12.6,
   nodes: {
     msg: { x: 31.5, y: 22, w: 63, label: "Message" },
     route: { x: 111, y: 22, w: 50, label: "Route" },
@@ -85,41 +87,42 @@ const WIDE: Layout = {
 };
 
 const NARROW: Layout = {
-  w: 320,
-  h: 110,
+  w: 300,
+  h: 102,
+  font: 13.4,
   nodes: {
-    msg: { x: 31.5, y: 16, w: 63, label: "Message" },
-    route: { x: 113, y: 16, w: 50, label: "Route" },
-    tools: { x: 206, y: 16, w: 86, label: "Order tools" },
-    gate: { x: 296, y: 16, w: 44, label: "Gate" },
-    none: { x: 48, y: 68, w: 96, label: "Nothing runs" },
-    run: { x: 148, y: 68, w: 68, label: "Run once" },
-    verify: { x: 227, y: 68, w: 54, label: "Verify" },
-    reply: { x: 296, y: 68, w: 48, label: "Reply" },
+    msg: { x: 44, y: 15, w: 68, label: "Message" },
+    route: { x: 135, y: 15, w: 54, label: "Route" },
+    tools: { x: 241, y: 15, w: 98, label: "Order tools" },
+    gate: { x: 241, y: 51, w: 48, label: "Gate" },
+    none: { x: 63, y: 51, w: 106, label: "Nothing runs" },
+    run: { x: 241, y: 87, w: 78, label: "Run once" },
+    verify: { x: 148, y: 87, w: 62, label: "Verify" },
+    reply: { x: 63, y: 87, w: 56, label: "Reply" },
   },
   edges: {
-    e1: [[63, 16], [88, 16]],
-    e2: [[138, 16], [163, 16]],
-    e3: [[249, 16], [274, 16]],
-    e4: [[296, 29], [296, 42], [148, 42], [148, 55]],
-    e5: [[182, 68], [200, 68]],
-    e6: [[254, 68], [272, 68]],
-    e7: [[296, 29], [296, 42], [48, 42], [48, 55]],
-    e8: [[48, 81], [48, 98], [296, 98], [296, 81]],
+    e1: [[78, 15], [108, 15]],
+    e2: [[162, 15], [192, 15]],
+    e3: [[241, 28], [241, 38]],
+    e4: [[241, 64], [241, 74]],
+    e5: [[202, 87], [179, 87]],
+    e6: [[117, 87], [91, 87]],
+    e7: [[217, 51], [116, 51]],
+    e8: [[63, 64], [63, 74]],
   },
   ask: [
-    [[31.5, 16], [113, 16]],
-    [[113, 16], [206, 16]],
-    [[206, 16], [296, 16]],
+    [[44, 15], [135, 15]],
+    [[135, 15], [241, 15]],
+    [[241, 15], [241, 51]],
   ],
   yes: [
-    [[296, 16], [296, 42], [148, 42], [148, 68]],
-    [[148, 68], [227, 68]],
-    [[227, 68], [296, 68]],
+    [[241, 51], [241, 87]],
+    [[241, 87], [148, 87]],
+    [[148, 87], [63, 87]],
   ],
   no: [
-    [[296, 16], [296, 42], [48, 42], [48, 68]],
-    [[48, 68], [48, 98], [296, 98], [296, 68]],
+    [[241, 51], [63, 51]],
+    [[63, 51], [63, 87]],
   ],
 };
 
@@ -393,7 +396,7 @@ function Trace({
               x={node.x}
               y={node.y + 4}
               textAnchor="middle"
-              fontSize={12.6}
+              fontSize={layout.font}
               fontWeight={600}
               fill={style.text}
               style={{ transition: "fill 300ms" }}
@@ -427,13 +430,13 @@ function Bubble({
       )}
       aria-hidden={!show}
     >
-      <div className={cn("grid max-w-[86%]", from === "customer" ? "justify-items-end" : "justify-items-start")}>
+      <div className={cn("grid max-w-[86%] max-sm:max-w-[96%]", from === "customer" ? "justify-items-end" : "justify-items-start")}>
         {variants.map((text, i) => (
           <p
             key={text}
             aria-hidden={i !== active}
             className={cn(
-              "rounded-2xl px-3.5 py-2 text-[14px] leading-snug [grid-area:1/1] desk:px-[clamp(12px,calc(var(--u)*1.6),22px)] desk:py-[clamp(6px,calc(var(--u)*1),13px)] desk:text-[length:clamp(13px,calc(var(--u)*1.85),23px)] short:py-[4px] tight:short:py-[3px] tight:short:text-[12px] tight:short:leading-[1.3]",
+              "rounded-2xl px-3.5 py-2 text-[14px] leading-snug [grid-area:1/1] max-sm:self-start max-sm:px-3 max-sm:py-1.5 max-sm:text-[15px] desk:px-[clamp(12px,calc(var(--u)*1.6),22px)] desk:py-[clamp(6px,calc(var(--u)*1),13px)] desk:text-[length:clamp(13px,calc(var(--u)*1.85),23px)] short:py-[4px] tight:short:py-[3px] tight:short:text-[12px] tight:short:leading-[1.3]",
               from === "customer"
                 ? "rounded-br-md bg-accent text-white"
                 : "rounded-bl-md border border-slate-900/[0.08] bg-white/90 text-ink",
@@ -497,15 +500,15 @@ export function SupportChat({
           </div>
         )}
 
-        <div className="flex flex-1 flex-col justify-between gap-3 desk:gap-[clamp(6px,calc(var(--u)*1.5),20px)] short:gap-1.5 tight:short:gap-1">
-          <ol className="flex flex-col gap-2 desk:gap-[clamp(4px,calc(var(--u)*0.8),12px)] tight:short:gap-0.5" style={{ opacity: 1 - f.fade }}>
+        <div className="flex flex-1 flex-col justify-between gap-3 max-sm:gap-2.5 desk:gap-[clamp(6px,calc(var(--u)*1.5),20px)] short:gap-1.5 tight:short:gap-1">
+          <ol className="flex flex-col gap-2 max-sm:gap-1 desk:gap-[clamp(4px,calc(var(--u)*0.8),12px)] tight:short:gap-0.5" style={{ opacity: 1 - f.fade }}>
             <Bubble from="customer" show={f.showAsk} variants={[ASK]} />
             <Bubble from="agent" show={f.showAgentAsk} variants={[AGENT_ASK]} />
             <li
               className={cn("transition-opacity duration-300", f.showChips ? "opacity-100" : "opacity-0")}
               aria-hidden={!f.showChips}
             >
-              <div className="flex flex-wrap justify-end gap-1.5" role="group" aria-label="Reply options">
+              <div className="flex flex-wrap justify-end gap-1.5 max-sm:gap-2" role="group" aria-label="Reply options">
                 {CHIPS.map((chip) => {
                   const pressed = f.pressed === chip.choice;
                   return (
@@ -517,7 +520,7 @@ export function SupportChat({
                       tabIndex={f.showChips ? 0 : -1}
                       onClick={() => choose(chip.choice)}
                       className={cn(
-                        "rounded-xl border px-2.5 py-1.5 text-[13px] font-semibold transition-colors desk:px-[clamp(10px,calc(var(--u)*1.2),16px)] desk:py-[clamp(6px,calc(var(--u)*0.9),11px)] desk:text-[length:clamp(12px,calc(var(--u)*1.7),20px)] short:py-[4px] tight:short:py-[3px] tight:short:leading-4",
+                        "rounded-xl border px-2.5 py-1.5 text-[13px] font-semibold transition-colors max-sm:min-h-11 max-sm:px-3 max-sm:py-0 max-sm:text-[16px] desk:px-[clamp(10px,calc(var(--u)*1.2),16px)] desk:py-[clamp(6px,calc(var(--u)*0.9),11px)] desk:text-[length:clamp(12px,calc(var(--u)*1.7),20px)] short:py-[4px] tight:short:py-[3px] tight:short:leading-4",
                         pressed
                           ? "border-accent bg-accent text-white"
                           : interactive

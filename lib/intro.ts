@@ -5,7 +5,7 @@ import { PROFILE } from "./data";
  * there on the first paint and nothing depends on hydration. It plays once per browser session,
  * only on Home with no #section in the URL, never with reduced motion. Without JavaScript the
  * overlay stays display: none. Any click, key, wheel or touch ends it at once. States on <html>:
- * data-intro="wait" (sky cover, waiting for the font), "play" (name and line), "glide" (name flies
+ * data-intro="wait" (sky cover, waiting for the first paint and the font), "play" (name and line), "glide" (name flies
  * into the nav wordmark while Home rises in), then "done".
  */
 export const INTRO_KEY = "intro-played";
@@ -52,9 +52,11 @@ export const INTRO_SCRIPT = `(function () {
       s.lineHeight = cs.lineHeight;
       s.letterSpacing = cs.letterSpacing;
       var end1 = name.getBoundingClientRect();
+      var scale = from.width / end1.width;
+      var dy = from.top + from.height / 2 - (end1.top + (end1.height * scale) / 2);
       s.transformOrigin = "0 0";
       s.transition = "none";
-      s.transform = "translate(" + (from.left - end1.left) + "px," + (from.top - end1.top) + "px) scale(" + from.width / end1.width + ")";
+      s.transform = "translate(" + (from.left - end1.left) + "px," + dy + "px) scale(" + scale + ")";
       name.getBoundingClientRect();
       s.transition = "transform 560ms cubic-bezier(0.2, 0.75, 0.2, 1)";
       s.transform = "none";
@@ -71,12 +73,34 @@ export const INTRO_SCRIPT = `(function () {
     timers.push(setTimeout(glide, 600));
     timers.push(setTimeout(end, 1250));
   }
-  // Show the name only once its font is ready, so it never swaps mid-intro. Wait at most 300 ms.
-  timers.push(setTimeout(start, 300));
+  function shown() {
+    if (d.getAttribute("data-intro") !== "wait") return;
+    timers.push(setTimeout(start, 300));
+    try {
+      var face = document.querySelector("#intro .intro-name");
+      var family = getComputedStyle(face).fontFamily.split(",")[0];
+      document.fonts.load("800 1em " + family, face.textContent).then(start, start);
+    } catch (e) {
+      start();
+    }
+  }
+  var since = Date.now();
+  function check() {
+    if (d.getAttribute("data-intro") !== "wait") return;
+    if (Date.now() - since > 6000) {
+      end();
+    } else if (document.getElementById("intro") && document.querySelector('header nav a[href="#home"]')) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(shown);
+      });
+    } else {
+      requestAnimationFrame(check);
+    }
+  }
   try {
-    document.fonts.load('800 1em "Archivo"').then(start, start);
+    requestAnimationFrame(check);
   } catch (e) {
-    start();
+    end();
   }
 })();`;
 

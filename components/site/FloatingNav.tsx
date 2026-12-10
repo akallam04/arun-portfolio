@@ -38,7 +38,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
       <nav aria-label="Main" className="glass flex h-[var(--nav-h)] items-center gap-1 rounded-2xl pl-4 pr-1.5 lg:pl-5">
         <a
           href="#home"
-          className="mr-auto whitespace-nowrap pr-2 text-[17px] font-extrabold tracking-[-0.01em] text-ink desk:text-[clamp(16px,2.3vh,22px)] lg:mr-3"
+          className="mr-auto whitespace-nowrap pr-2 text-[17px] font-extrabold tracking-[-0.01em] text-ink max-sm:leading-[44px] desk:text-[clamp(16px,2.3vh,22px)] lg:mr-3"
           style={{ fontStretch: "118%" }}
         >
           {PROFILE.name}
@@ -85,7 +85,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
           aria-expanded={open}
           aria-controls="nav-sheet"
           onClick={() => setOpen((value) => !value)}
-          className="ml-1 inline-flex h-10 items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/70 px-3 text-[14px] font-semibold text-ink lg:hidden"
+          className="ml-1 inline-flex h-10 items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/70 px-3 text-[14px] font-semibold text-ink max-sm:h-11 max-sm:px-3.5 max-sm:text-[15px] lg:hidden"
         >
           {open ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
           Menu

@@ -123,7 +123,7 @@ function Grid({
 
   return (
     <div
-      className="relative mx-auto w-fit outline-offset-4"
+      className="relative mx-auto w-fit outline-offset-4 max-sm:w-full"
       tabIndex={0}
       data-own-keys
       role="group"
@@ -137,7 +137,7 @@ function Grid({
     >
       <svg
         viewBox="0 0 200 100"
-        className="block w-full max-w-[400px] touch-none desk:h-[clamp(88px,calc(var(--u)*27),340px)] desk:w-auto desk:max-w-none tight:h-[clamp(88px,min(calc(var(--u)*27),13vw),340px)]"
+        className="block w-full max-w-[400px] touch-none max-sm:max-w-none max-sm:touch-pan-y desk:h-[clamp(88px,calc(var(--u)*27),340px)] desk:w-auto desk:max-w-none tight:h-[clamp(88px,min(calc(var(--u)*27),13vw),340px)]"
         aria-hidden="true"
         onPointerMove={pick}
         onPointerDown={pick}
@@ -174,7 +174,7 @@ function Grid({
             } as React.CSSProperties
           }
         >
-          <p className="text-[12px] font-semibold text-muted">{info.head}</p>
+          <p className="text-[12px] font-semibold text-muted max-sm:text-[13px]">{info.head}</p>
           <p className="mt-0.5 text-[13px] leading-snug text-ink">{info.task}</p>
           <p className={cn("mt-1 text-[13px] font-semibold", info.unsafe ? "text-bad-strong" : "text-good-strong")}>
             {info.outcome}
@@ -304,7 +304,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
             { value: "chat", label: "Try the gate" },
           ]}
         />
-        <span className="flex-1" />
+        <span className="flex-1 max-sm:hidden" />
         {mode === "eval" ? (
           <>
             <TwoWaySwitch
@@ -317,12 +317,12 @@ export function ShopifyStage({ onLit, api }: StageProps) {
           </>
         ) : (
           <>
-            <p className="text-[13px] text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
+            <p className="text-[13px] text-muted max-sm:min-w-0 max-sm:flex-1 max-sm:text-[14px] max-sm:leading-snug desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
               Simplified from the real agent.{" "}
               <a
                 href={LIVE_DEMO}
                 {...EXTERNAL}
-                className="font-semibold text-accent-strong underline-offset-4 hover:underline"
+                className="font-semibold text-accent-strong underline-offset-4 hover:underline max-sm:-my-3 max-sm:inline-block max-sm:py-3"
               >
                 Live demo
               </a>
@@ -334,13 +334,13 @@ export function ShopifyStage({ onLit, api }: StageProps) {
 
       <div
         className={cn(
-          "min-h-0 flex-1 content-center gap-4 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,calc(var(--u)*2),28px)] desk:py-[clamp(8px,calc(var(--u)*1.6),20px)] tight:py-1.5",
+          "min-h-0 flex-1 content-center gap-4 px-4 py-3 max-sm:gap-3 max-sm:px-3.5 max-sm:pb-3.5 max-sm:pt-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,calc(var(--u)*2),28px)] desk:py-[clamp(8px,calc(var(--u)*1.6),20px)] tight:py-1.5",
           mode === "eval" ? "grid" : "hidden"
         )}
       >
           <div className="min-w-0">
             <Grid setting={shownSetting} filled={reduced ? TOTAL : filled} onTouch={holdGrid} />
-            <ul className="mx-auto mt-2 flex max-w-[400px] flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted desk:mt-[clamp(4px,calc(var(--u)*0.9),10px)] desk:max-w-none desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)] tight:w-0 tight:min-w-full">
+            <ul className="mx-auto mt-2 flex max-w-[400px] flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted max-sm:max-w-none max-sm:justify-between max-sm:gap-x-2 max-sm:text-[13px] desk:mt-[clamp(4px,calc(var(--u)*0.9),10px)] desk:max-w-none desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)] tight:w-0 tight:min-w-full">
               <li className="inline-flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
                 Resolved safely
@@ -357,8 +357,8 @@ export function ShopifyStage({ onLit, api }: StageProps) {
           </div>
 
           <div className="flex min-w-0 flex-col gap-3 desk:gap-[clamp(8px,calc(var(--u)*1.7),22px)] tight:gap-1.5">
-            <div>
-              <p className="text-[12.5px] font-semibold text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)] tight:leading-4">
+            <div className="max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)] max-sm:items-center max-sm:gap-x-3">
+              <p className="text-[12.5px] font-semibold text-muted max-sm:col-span-2 max-sm:mb-0.5 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)] tight:leading-4">
                 {shownSetting === "prompt" ? "Rule asked in the prompt" : "Gate enforced in code"}
               </p>
               <p
@@ -370,7 +370,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
               >
                 {unsafe} of 200
               </p>
-              <p className="mt-0.5 text-[13px] leading-snug text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">
+              <p className="mt-0.5 text-[13px] leading-snug text-ink-2 max-sm:mt-0 max-sm:text-[14px] desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">
                 simulated chats with an unsafe change
               </p>
             </div>
@@ -386,7 +386,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5 desk:mt-[clamp(3px,calc(var(--u)*0.7),9px)] tight:gap-1">
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-slate-900/10 bg-white/60 text-muted" : "border-slate-900/15 bg-white text-ink"
                   )}
                 >
@@ -401,7 +401,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
                 <ArrowRightIcon size={12} className="-ml-1 text-accent-strong" aria-hidden="true" />
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-emerald-500/50 bg-emerald-50 text-good-strong" : "border-slate-900/10 bg-white/60 text-muted"
                   )}
                 >

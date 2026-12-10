@@ -240,7 +240,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
               setIndex(0);
             }}
             placeholder="Go to a page or run an action"
-            className="palette-input h-12 w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
+            className="palette-input h-12 w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-muted max-sm:text-[16px]"
             aria-label="Search commands"
           />
           <kbd className="shrink-0 rounded-lg border border-slate-900/[0.12] bg-white/70 px-1.5 py-0.5 text-[12px] text-muted">

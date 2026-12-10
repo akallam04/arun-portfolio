@@ -41,7 +41,7 @@ export function AutodataLoop() {
               />
               <span
                 className={cn(
-                  "w-[7.6em] shrink-0 whitespace-nowrap rounded-md px-1.5 py-px text-[12px] font-semibold leading-[1.3] transition-colors duration-200 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)] tight:short:py-0",
+                  "w-[7.6em] shrink-0 whitespace-nowrap rounded-md px-1.5 py-px text-[12px] font-semibold leading-[1.3] transition-colors duration-200 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)] tight:short:py-0",
                   active ? "bg-accent text-white" : passed ? "bg-sky-50 text-accent-strong" : "text-ink-2"
                 )}
               >
@@ -57,7 +57,7 @@ export function AutodataLoop() {
               ) : null}
               {i === STEPS - 1 ? (
                 <span
-                  className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-50 px-1.5 py-0 text-[12px] font-bold leading-[1.3] text-good-strong transition-opacity duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]"
+                  className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-50 px-1.5 py-0 text-[12px] font-bold leading-[1.3] text-good-strong transition-opacity duration-300 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]"
                   style={{ opacity: accepted ? 1 : 0 }}
                 >
                   <CheckIcon size={12} />
@@ -74,7 +74,7 @@ export function AutodataLoop() {
           />
         ) : null}
       </ol>
-      <p className="text-[12.5px] leading-snug text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),16.5px)] tight:leading-[1.3]">{OPENAUTODATA.kept}</p>
+      <p className="text-[12.5px] leading-snug text-ink-2 max-sm:text-[15px] desk:text-[length:clamp(12px,calc(var(--u)*1.55),16.5px)] tight:leading-[1.3]">{OPENAUTODATA.kept}</p>
     </div>
   );
 }

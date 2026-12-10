@@ -120,14 +120,14 @@ function side(m: number, end: number, turnedAway: boolean): Side {
 function Phone({ name, s, pressed }: { name: string; s: Side; pressed: boolean }) {
   const away = s.done && s.turnedAway;
   return (
-    <div className="glass-soft flex w-[clamp(112px,30vw,150px)] shrink-0 flex-col items-center rounded-[18px] px-2 pb-2 pt-1.5 desk:w-[clamp(96px,calc(var(--u)*14.5),190px)] desk:px-[clamp(6px,calc(var(--u)*1),12px)] desk:pb-[clamp(5px,calc(var(--u)*0.9),12px)]">
-      <p className="text-[12px] font-medium text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">{name}</p>
-      <p className="mt-1 text-[12px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]">1 left in stock</p>
+    <div className="glass-soft flex w-[clamp(112px,30vw,150px)] shrink-0 flex-col items-center rounded-[18px] px-2 pb-2 pt-1.5 max-sm:w-full max-sm:min-w-0 desk:w-[clamp(96px,calc(var(--u)*14.5),190px)] desk:px-[clamp(6px,calc(var(--u)*1),12px)] desk:pb-[clamp(5px,calc(var(--u)*0.9),12px)]">
+      <p className="text-[12px] font-medium text-muted max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">{name}</p>
+      <p className="mt-1 text-[12px] font-semibold text-ink max-sm:mt-0 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]">1 left in stock</p>
       <div className="mt-1.5 grid w-full place-items-center text-center">
         <p
           aria-hidden={!s.done}
           className={cn(
-            "text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
+            "text-[12px] font-semibold leading-tight [grid-area:1/1] max-sm:text-balance max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
             away ? "text-bad-strong" : "text-good-strong",
             !s.done && "invisible"
           )}
@@ -137,7 +137,7 @@ function Phone({ name, s, pressed }: { name: string; s: Side; pressed: boolean }
         <span
           aria-hidden={s.done}
           className={cn(
-            "w-full rounded-xl px-2 py-1.5 text-[12px] font-semibold text-white transition-colors [grid-area:1/1] desk:py-[clamp(4px,calc(var(--u)*0.85),10px)] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
+            "w-full rounded-xl px-2 py-1.5 text-[12px] font-semibold text-white transition-colors [grid-area:1/1] max-sm:text-[13px] desk:py-[clamp(4px,calc(var(--u)*0.85),10px)] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
             pressed ? "bg-accent-strong" : "bg-accent",
             s.done && "invisible"
           )}
@@ -154,7 +154,7 @@ function Box({ children, className }: { children: React.ReactNode; className?: s
   return (
     <div
       className={cn(
-        "glass-soft shrink-0 rounded-[14px] px-2.5 py-2 text-center text-[12.5px] font-semibold text-ink desk:px-[clamp(8px,calc(var(--u)*1.3),16px)] desk:py-[clamp(5px,calc(var(--u)*1.1),13px)] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]",
+        "glass-soft shrink-0 rounded-[14px] px-2.5 py-2 text-center text-[12.5px] font-semibold text-ink max-sm:whitespace-nowrap max-sm:px-2 max-sm:py-1.5 max-sm:text-[13px] desk:px-[clamp(8px,calc(var(--u)*1.3),16px)] desk:py-[clamp(5px,calc(var(--u)*1.1),13px)] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]",
         className
       )}
     >
@@ -169,9 +169,14 @@ function Glow() {
   );
 }
 
-function Wire({ p, vertical }: { p: number | null; vertical?: boolean }) {
+function Wire({ p, vertical, fill }: { p: number | null; vertical?: boolean; fill?: boolean }) {
   return (
-    <div className={cn("relative", vertical ? "h-6 w-px self-center" : "h-px min-w-3 flex-1")}>
+    <div
+      className={cn(
+        "relative",
+        vertical ? (fill ? "h-full w-px" : "h-6 w-px self-center") : fill ? "h-px w-full" : "h-px min-w-3 flex-1"
+      )}
+    >
       <span
         className={cn(
           "absolute border-slate-900/30",
@@ -205,10 +210,10 @@ function DbLabel({ text, tone, shake }: { text: string; tone: "plain" | "bad" | 
   );
 }
 
-function Database({ label }: { label: React.ReactNode }) {
+function Database({ label, size }: { label: React.ReactNode; size?: string }) {
   return (
     <div className="flex shrink-0 flex-col items-center">
-      <div className="relative w-[clamp(84px,24vw,104px)] desk:w-[clamp(76px,calc(var(--u)*11),140px)]">
+      <div className={cn("relative", size ?? "w-[clamp(84px,24vw,104px)] desk:w-[clamp(76px,calc(var(--u)*11),140px)]")}>
         <svg viewBox="0 0 100 80" className="block w-full" aria-hidden="true">
           <path
             d="M6 14v48c0 7 19.7 12 44 12s44-5 44-12V14"
@@ -218,7 +223,7 @@ function Database({ label }: { label: React.ReactNode }) {
           />
           <ellipse cx="50" cy="14" rx="44" ry="10" fill="rgba(240,248,255,0.95)" stroke="rgba(20,48,74,0.28)" strokeWidth="1.5" />
         </svg>
-        <p className="absolute inset-x-0 top-[38%] px-1 text-center text-[12px] font-medium leading-tight text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
+        <p className="absolute inset-x-0 top-[38%] px-1 text-center text-[12px] font-medium leading-tight text-ink-2 max-sm:px-0 max-sm:text-[13px] max-sm:leading-none desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
           Shared database
         </p>
       </div>
@@ -260,18 +265,31 @@ function Race({ m, fixed }: { m: number; fixed: boolean }) {
         <Wire p={flip(wire(b, "phone"))} />
         <Phone name="Shopper B" s={b} pressed={pressed} />
       </div>
-      <div className="grid grid-cols-2 justify-items-center gap-x-3 sm:hidden" aria-hidden="true">
-        <Phone name="Shopper A" s={a} pressed={pressed} />
-        <Phone name="Shopper B" s={b} pressed={pressed} />
-        <Wire vertical p={wire(a, "phone")} />
-        <Wire vertical p={wire(b, "phone")} />
-        <Box>Server 1</Box>
-        <Box>Server 2</Box>
-        <Wire vertical p={wire(a, "server")} />
-        <Wire vertical p={wire(b, "server")} />
-        <div className="col-span-2">
-          <Database label={label} />
+      <div className="sm:hidden" aria-hidden="true">
+        <div className="grid grid-cols-2 gap-x-[7%]">
+          <Phone name="Shopper A" s={a} pressed={pressed} />
+          <Phone name="Shopper B" s={b} pressed={pressed} />
         </div>
+        <div className="relative h-[66px]">
+          <div className="absolute left-[23.25%] top-0 h-[20px]">
+            <Wire vertical fill p={wire(a, "phone")} />
+          </div>
+          <div className="absolute left-[76.75%] top-0 h-[20px]">
+            <Wire vertical fill p={wire(b, "phone")} />
+          </div>
+          <Box className="absolute left-[23.25%] top-[20px] -translate-x-1/2">Server 1</Box>
+          <Box className="absolute left-[76.75%] top-[20px] -translate-x-1/2">Server 2</Box>
+          <div className="absolute left-[calc(23.25%+36px)] right-[calc(50%+34px)] top-[37px]">
+            <Wire fill p={wire(a, "server")} />
+          </div>
+          <div className="absolute left-[calc(50%+34px)] right-[calc(23.25%+36px)] top-[37px]">
+            <Wire fill p={flip(wire(b, "server"))} />
+          </div>
+          <div className="absolute left-1/2 top-[8px] -translate-x-1/2">
+            <Database label={null} size="w-[68px]" />
+          </div>
+        </div>
+        <div className="flex justify-center">{label}</div>
       </div>
     </>
   );
@@ -284,10 +302,10 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
   const send = p >= 0.5 && p < 0.78 ? (p - 0.5) / 0.28 : null;
   const done = p >= 0.8;
   return (
-    <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center" aria-hidden="true">
-      <div className="glass-soft w-full max-w-[240px] shrink-0 rounded-[18px] px-3 py-2 desk:max-w-none desk:w-[clamp(170px,calc(var(--u)*26),300px)] desk:px-[clamp(10px,calc(var(--u)*1.5),18px)] desk:py-[clamp(6px,calc(var(--u)*1.2),14px)]">
-        <p className="text-[12px] font-medium text-muted desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">One shopper&apos;s cart</p>
-        <div className="mt-1 grid gap-0.5 text-[12.5px] text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
+    <div className="flex flex-col items-center gap-3 max-sm:flex-row max-sm:gap-2 sm:flex-row sm:items-center" aria-hidden="true">
+      <div className="glass-soft w-full max-w-[240px] shrink-0 rounded-[18px] px-3 py-2 max-sm:w-auto max-sm:min-w-0 max-sm:max-w-none max-sm:flex-1 max-sm:shrink desk:max-w-none desk:w-[clamp(170px,calc(var(--u)*26),300px)] desk:px-[clamp(10px,calc(var(--u)*1.5),18px)] desk:py-[clamp(6px,calc(var(--u)*1.2),14px)]">
+        <p className="text-[12px] font-medium text-muted max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.45),15px)]">One shopper&apos;s cart</p>
+        <div className="mt-1 grid gap-0.5 text-[12.5px] text-ink max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
           <p className="flex justify-between gap-2" style={{ opacity: line1 }}>
             <span>4 single widgets</span>
             <span className="tabular-nums text-muted">4</span>
@@ -304,7 +322,7 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
         <div className="mt-1.5 grid text-center">
           <p
             className={cn(
-              "text-balance text-[12px] font-semibold leading-tight [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
+              "text-balance text-[12px] font-semibold leading-tight [grid-area:1/1] max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]",
               fixed ? "text-good-strong" : "text-bad-strong",
               !done && "invisible"
             )}
@@ -313,7 +331,7 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
           </p>
           <span
             className={cn(
-              "rounded-xl bg-accent px-2 py-1 text-[12px] font-semibold text-white [grid-area:1/1] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
+              "rounded-xl bg-accent px-2 py-1 text-[12px] font-semibold text-white [grid-area:1/1] max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.45),16px)]",
               done && "invisible"
             )}
           >
@@ -321,7 +339,7 @@ function Cart({ p, fixed }: { p: number; fixed: boolean }) {
           </span>
         </div>
       </div>
-      <div className="hidden w-full min-w-6 flex-1 sm:block">
+      <div className="hidden w-full min-w-6 flex-1 max-sm:block max-sm:w-3 max-sm:min-w-3 max-sm:flex-none sm:block">
         <Wire p={send} />
       </div>
       <Database
@@ -351,18 +369,18 @@ function Strips({ scenario, fixed, filled }: { scenario: Scenario; fixed: boolea
         : "Cart of 8 accepted with 6 in stock, 30 runs per Medusa release";
   return (
     <div className="min-w-0">
-      <p className="text-[12.5px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">{title}</p>
+      <p className="text-[12.5px] font-semibold text-ink max-sm:text-[13px] max-sm:leading-snug desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">{title}</p>
       <ul className="mt-1 grid gap-1 desk:gap-[clamp(2px,calc(var(--u)*0.5),6px)]">
         {rows.map((row, r) => (
           <li
             key={row.name}
             className={cn(
-              "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-[12.5px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
+              "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 text-[12.5px] max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
               fixed ? "sm:grid-cols-[13.5em_minmax(0,auto)_auto]" : "sm:grid-cols-[8.6em_minmax(0,auto)_auto]"
             )}
           >
             <span className="truncate text-ink-2">Medusa {row.name}</span>
-            <span className="order-last col-span-2 flex flex-wrap gap-[3px] sm:order-none sm:col-span-1 desk:gap-[clamp(2px,calc(var(--u)*0.35),4px)]" aria-hidden="true">
+            <span className="order-last col-span-2 flex flex-wrap gap-[3px] max-sm:gap-[2px] sm:order-none sm:col-span-1 desk:gap-[clamp(2px,calc(var(--u)*0.35),4px)]" aria-hidden="true">
               {Array.from({ length: 30 }, (_, i) => {
                 const index = r * 30 + i;
                 return (
@@ -494,19 +512,32 @@ export function OversoldStage({ onLit, api }: StageProps) {
             { value: "cart", label: "Multi-line cart" },
           ]}
         />
-        <span className="flex-1" />
+        <span className="flex-1 max-sm:hidden" />
         <TwoWaySwitch
           off="As released"
           on="With a community fix"
           checked={view.fixed}
           onChange={(fixed) => choose(view.scenario, fixed)}
         />
+        {reduced ? null : (
+          <span className="contents sm:hidden">
+            {view.scenario === "lastUnit" ? (
+              <SmallButton onClick={togglePlay} label={view.playing ? "Pause the race" : "Play the race"}>
+                {view.playing ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
+              </SmallButton>
+            ) : (
+              <SmallButton onClick={() => choose("cart", view.fixed)} label="Replay the checkout">
+                <PlayIcon size={12} />
+              </SmallButton>
+            )}
+          </span>
+        )}
       </StageHeader>
 
       <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 px-3 pb-3 pt-2 desk:gap-[clamp(6px,calc(var(--u)*1.3),18px)] desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:pb-[clamp(8px,calc(var(--u)*1.4),18px)] desk:pt-[clamp(6px,calc(var(--u)*1),12px)]">
         {view.scenario === "lastUnit" ? (
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-2 desk:gap-[clamp(6px,calc(var(--u)*1),12px)]">
+            <div className="flex items-center gap-2 max-sm:hidden desk:gap-[clamp(6px,calc(var(--u)*1),12px)]">
               {reduced ? null : (
                 <>
                   <SmallButton onClick={togglePlay} label={view.playing ? "Pause the race" : "Play the race"}>
@@ -542,7 +573,7 @@ export function OversoldStage({ onLit, api }: StageProps) {
                 {view.m.toFixed(1)} ms
               </span>
             </div>
-            <div className="flex justify-between gap-3 text-[12px] font-medium text-accent-strong desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
+            <div className="flex justify-between gap-3 text-[12px] font-medium text-accent-strong max-sm:text-[13px] max-sm:leading-snug desk:text-[length:clamp(12px,calc(var(--u)*1.4),15px)]">
               <span>{marks.left ?? ""}</span>
               <span className="text-right">{marks.right}</span>
             </div>
@@ -550,12 +581,12 @@ export function OversoldStage({ onLit, api }: StageProps) {
         ) : (
           <div className="flex items-center gap-2">
             {reduced ? null : (
-              <SmallButton onClick={() => choose("cart", view.fixed)} label="Replay the checkout">
+              <SmallButton onClick={() => choose("cart", view.fixed)} label="Replay the checkout" className="max-sm:hidden">
                 <PlayIcon size={12} />
                 Replay
               </SmallButton>
             )}
-            <p className="text-[12.5px] text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
+            <p className="text-[12.5px] text-ink-2 max-sm:text-[14px] max-sm:leading-snug desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)]">
               One checkout, with nothing else happening at the same time.
             </p>
           </div>

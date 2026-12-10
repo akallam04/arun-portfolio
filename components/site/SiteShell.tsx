@@ -112,20 +112,44 @@ export function SiteShell({
     root.setAttribute("data-tour", "on");
     return () => {
       root.removeAttribute("data-tour");
+      root.style.removeProperty("--nav-h");
       clearGlow();
     };
   }, [tourActive]);
 
+  const showStop = useCallback(
+    (page: PageId) => {
+      const bar = tourBarRef.current;
+      const node = document.getElementById(page);
+      const target = node?.querySelector<HTMLElement>("[data-tour-target]");
+      if (!bar || !node || !target || !window.matchMedia("(max-width: 639.98px)").matches) {
+        goTo(page);
+        return;
+      }
+      document.documentElement.style.setProperty("--nav-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      const box = target.getBoundingClientRect();
+      if (box.bottom + window.scrollY - top <= window.innerHeight - 8) {
+        goTo(page);
+        return;
+      }
+      const under = bar.getBoundingClientRect().bottom + 8;
+      window.scrollTo({ top: box.top + window.scrollY - under, behavior: reduced ? "auto" : "smooth" });
+      if (window.location.hash !== `#${page}`) window.history.replaceState(null, "", `#${page}`);
+    },
+    [goTo, reduced]
+  );
+
   useEffect(() => {
     if (tourIndex < 0) return;
     const page = PAGES[tourIndex].id;
-    goTo(page);
+    showStop(page);
     restartFigures(page);
     clearGlow();
     document
       .querySelectorAll(`#${page} [data-tour-target]`)
       .forEach((node) => node.setAttribute("data-tour-glow", "true"));
-  }, [tourIndex, goTo]);
+  }, [tourIndex, showStop]);
 
   useEffect(() => {
     if (!tourActive || tourPaused) return;
@@ -167,11 +191,11 @@ export function SiteShell({
       if (!state) return state;
       if (state.paused) {
         const page = PAGES[state.index].id;
-        window.setTimeout(() => goTo(page), 0);
+        window.setTimeout(() => showStop(page), 0);
       }
       return { ...state, paused: !state.paused };
     });
-  }, [goTo]);
+  }, [showStop]);
 
   useEffect(() => {
     if (!tourActive) return;

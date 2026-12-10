@@ -2,7 +2,7 @@ import type { RepoStatus } from "@/lib/github";
 import { cn, EXTERNAL } from "@/lib/cn";
 
 const CHIP =
-  "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] font-medium text-ink-2 desk:text-[length:clamp(12px,calc(var(--u)*1.55),16px)] tight:px-2 tight:py-px tight:leading-[18px]";
+  "inline-flex items-center gap-1.5 rounded-xl border border-slate-900/[0.09] bg-white/60 px-2.5 py-1 text-[13px] font-medium text-ink-2 max-sm:min-h-11 max-sm:px-3 max-sm:text-[14px] desk:text-[length:clamp(12px,calc(var(--u)*1.55),16px)] tight:px-2 tight:py-px tight:leading-[18px]";
 
 export function LiveChips({ status, label }: { status?: RepoStatus; label: string }) {
   if (!status) return null;
