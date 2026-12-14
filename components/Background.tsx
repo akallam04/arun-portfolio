@@ -1,6 +1,6 @@
 export function Background() {
   return (
-    <div className="grain pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#e9f2fb]">
+    <div className="grain pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#e9f2fb] max-sm:hidden">
       {/* Sky wash */}
       <div
         className="absolute inset-0"

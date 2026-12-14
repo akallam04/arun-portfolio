@@ -136,6 +136,13 @@ export const FileIcon = (p: IconProps) => (
   </Base>
 );
 
+export const FileTextIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5M9 13h6M9 17h4" />
+  </Base>
+);
+
 export const CommandIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M9 9V6a3 3 0 1 0-3 3h3Zm0 0v6m0-6h6M9 15H6a3 3 0 1 0 3 3v-3Zm6 0v3a3 3 0 1 0 3-3h-3Zm0 0V9m0 0h3a3 3 0 1 0-3-3v3Z" />
@@ -301,5 +308,50 @@ export const LockIcon = (p: IconProps) => (
   <Base {...p}>
     <rect x="5" y="11" width="14" height="10" rx="2" />
     <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Base>
+);
+
+export const GitHubLineIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+  </Base>
+);
+
+export const LinkedInLineIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="3" />
+    <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+  </Base>
+);
+
+export const PersonIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Base>
+);
+
+export const CircleCheckIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="8" />
+    <path d="m8.5 12 2.5 2.5 4.5-5" />
+  </Base>
+);
+
+export const ScaleIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z" />
+  </Base>
+);
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m9 6 6 6-6 6" />
+  </Base>
+);
+
+export const SolidPlayIcon = (p: IconProps) => (
+  <Base fill="currentColor" stroke="none" {...p}>
+    <path d="M7 4.5v15l13-7.5z" />
   </Base>
 );

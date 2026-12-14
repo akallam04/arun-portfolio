@@ -14,6 +14,8 @@ const UNTIL = Math.max(RING_AT + RING_FOR, SHINE_AT + SHINE_FOR + 300) + 100;
 
 const CARD = "rounded-[24px] bg-white/55 shadow-[0_14px_40px_rgba(30,80,150,0.10)]";
 
+const TEXT_LINK = "flex h-11 items-center px-2.5 text-[15px] font-[650] text-accent-strong";
+
 function Badge({ children, shine }: { children: React.ReactNode; shine: number | null }) {
   return (
     <span className="relative inline-flex overflow-hidden rounded-xl border border-accent/25 bg-white/85 px-3 py-1.5 text-[14px] font-bold text-ink shadow-[0_6px_18px_rgba(30,80,150,0.08)] desk:px-[clamp(10px,calc(var(--u)*1.5),16px)] desk:py-[clamp(4px,calc(var(--u)*0.8),9px)] desk:text-[length:clamp(13px,calc(var(--u)*1.85),20px)]">
@@ -85,7 +87,7 @@ export function EducationPage() {
         </h2>
         <div
           ref={ref}
-          className="grid gap-4 desk:min-h-0 desk:flex-1 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] desk:grid-rows-[minmax(0,1fr)_auto] desk:gap-[clamp(12px,calc(var(--u)*2.2),30px)]"
+          className="grid gap-4 max-sm:hidden desk:min-h-0 desk:flex-1 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] desk:grid-rows-[minmax(0,1fr)_auto] desk:gap-[clamp(12px,calc(var(--u)*2.2),30px)]"
         >
           <SpotlightCard
             data-tour-target
@@ -182,6 +184,53 @@ export function EducationPage() {
               </a>
             </div>
           </SpotlightCard>
+        </div>
+        <div className="mt-6 flex flex-col gap-4 leading-[normal] text-head sm:hidden">
+          <article className="flex flex-col rounded-[20px] border border-line bg-white p-5">
+            <div className="flex items-start gap-3.5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-tint text-accent-strong" aria-hidden="true">
+                <CapIcon size={24} strokeWidth={1.8} />
+              </span>
+              <div className="flex flex-col gap-[3px]">
+                <h3 className="text-[19px] font-extrabold leading-[1.2] font-stretch-112%">{EDUCATION.school}</h3>
+                <p className="text-[16px] font-[650]">{EDUCATION.degree}</p>
+                <p className="text-[14px] text-dim">
+                  {EDUCATION.dates}, {EDUCATION.place}
+                </p>
+              </div>
+            </div>
+            <ul className="mt-3.5 flex gap-2 text-[14px] font-bold text-accent-strong">
+              <li className="rounded-[9px] bg-tint px-3 py-[7px]">GPA {EDUCATION.gpa}</li>
+              <li className="rounded-[9px] bg-tint px-3 py-[7px]">{EDUCATION.honors}</li>
+            </ul>
+            <div className="mb-3.5 mt-[18px] h-px bg-rule" aria-hidden="true" />
+            <h4 className="text-[16px] font-[750]">Coursework</h4>
+            <div className="mt-2.5 flex flex-col gap-3.5">
+              {COURSEWORK.map((group) => (
+                <div key={group.name} className="flex flex-col gap-0.5">
+                  <h5 className="text-[13px] font-bold text-accent-strong">{group.name}</h5>
+                  <ul className="text-[15px] leading-[1.65] text-body">
+                    {group.courses.map((course) => (
+                      <li key={course}>{course}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </article>
+          <article className="flex flex-col gap-1.5 rounded-[20px] border border-line bg-white p-5">
+            <h3 className="text-[16px] font-[750]">{BEYOND_CLASS.title}</h3>
+            <p className="text-[15px] leading-normal text-soft">{BEYOND_CLASS.text}</p>
+            <div className="-ml-2.5 flex gap-1">
+              <a href={`#${OPENAUTODATA.id}`} className={TEXT_LINK}>
+                See the project
+              </a>
+              <a href={OPENAUTODATA.code} {...EXTERNAL} className={TEXT_LINK}>
+                Code
+                <span className="sr-only">, OpenAutodata</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>

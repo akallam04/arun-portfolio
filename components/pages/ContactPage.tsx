@@ -10,13 +10,17 @@ import {
   type ContactFields,
   type ContactTopic,
 } from "@/lib/contact";
-import { CheckIcon, CopyIcon, FileIcon, GitHubIcon, LinkedInIcon, SendIcon } from "../icons";
+import { CheckIcon, ChevronRightIcon, CircleCheckIcon, CopyIcon, FileIcon, GitHubIcon, LinkedInIcon, SendIcon } from "../icons";
 import { cn, EXTERNAL } from "@/lib/cn";
 
 type Status = "idle" | "sending" | "sent" | "failed" | "offline" | "early";
 
 const EMPTY: ContactFields = { name: "", email: "", topic: "role", message: "" };
 const ORDER = ["name", "topic", "message", "email"] as const;
+const PHONE_ORDER = ["name", "email", "topic", "message"] as const;
+
+const PHONE_INPUT =
+  "w-full rounded-xl border bg-[#f7fafc] px-3.5 text-[16px] font-normal text-head outline-none placeholder:text-dim/70 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/20";
 
 const INLINE =
   "min-w-0 rounded-lg border-0 border-b-2 bg-sky-50/70 px-2 py-0.5 font-semibold text-ink outline-none transition-colors placeholder:font-normal placeholder:text-muted/80 hover:bg-sky-100/60 focus:bg-sky-100/80";
@@ -74,6 +78,165 @@ function Envelope() {
   );
 }
 
+function PhoneField({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[14px] font-[650]">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p id={`${id}-error`} className="flex items-start gap-1.5 text-[14px] font-medium leading-snug text-stop">
+          <span className="mt-[0.4em] size-1.5 shrink-0 rounded-full bg-stop-dot" aria-hidden="true" />
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function PhoneContact({
+  fields,
+  errors,
+  status,
+  update,
+  onSubmit,
+  onAnother,
+  sentRef,
+}: {
+  fields: ContactFields;
+  errors: ContactErrors;
+  status: Status;
+  update: (key: keyof ContactFields) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  onAnother: () => void;
+  sentRef: React.RefObject<HTMLParagraphElement | null>;
+}) {
+  const id = (key: keyof ContactFields) => `contact-phone-${key}`;
+  const described = (key: keyof ContactFields) => (errors[key] ? `${id(key)}-error` : undefined);
+  const tone = (key: keyof ContactFields) => (errors[key] ? "border-stop" : "border-[#cfdce7]");
+  const mail = (
+    <a href={`mailto:${PROFILE.email}`} className="-my-3.5 inline-block py-3.5 font-[650] text-accent-strong underline underline-offset-2">
+      {PROFILE.email}
+    </a>
+  );
+
+  return (
+    <div className="leading-[normal] text-head sm:hidden">
+      <p className="mb-4 mt-2 text-[16px] leading-normal text-soft">Write to me. It goes straight to my inbox.</p>
+      {status === "sent" ? (
+        <div className="flex flex-col items-start rounded-[20px] border border-line bg-white p-5">
+          <CircleCheckIcon size={28} strokeWidth={2} className="text-go" />
+          <p ref={sentRef} tabIndex={-1} role="status" className="mt-2.5 text-[17px] font-[650] outline-none">
+            Sent. I&apos;ll reply to your email.
+          </p>
+          <button type="button" onClick={onAnother} className="-ml-2.5 mt-1 flex h-11 items-center px-2.5 text-[15px] font-[650] text-accent-strong">
+            Write another
+          </button>
+        </div>
+      ) : (
+        <form noValidate onSubmit={onSubmit} aria-labelledby="contact-title" className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-white p-5">
+          <PhoneField id={id("name")} label="Your name" error={errors.name}>
+            <input
+              id={id("name")}
+              name="name"
+              autoComplete="name"
+              placeholder="Jordan Lee"
+              value={fields.name}
+              onChange={update("name")}
+              maxLength={CONTACT_LIMITS.nameMax + 20}
+              aria-invalid={!!errors.name}
+              aria-describedby={described("name")}
+              className={cn(PHONE_INPUT, tone("name"), "h-12")}
+            />
+          </PhoneField>
+          <PhoneField id={id("email")} label="Your email" error={errors.email}>
+            <input
+              id={id("email")}
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              value={fields.email}
+              onChange={update("email")}
+              maxLength={CONTACT_LIMITS.emailMax + 20}
+              aria-invalid={!!errors.email}
+              aria-describedby={described("email")}
+              className={cn(PHONE_INPUT, tone("email"), "h-12")}
+            />
+          </PhoneField>
+          <PhoneField id={id("topic")} label="Writing about" error={errors.topic}>
+            <span className="relative flex">
+              <select
+                id={id("topic")}
+                name="topic"
+                value={fields.topic}
+                onChange={update("topic")}
+                aria-invalid={!!errors.topic}
+                aria-describedby={described("topic")}
+                className={cn(PHONE_INPUT, tone("topic"), "h-12 cursor-pointer appearance-none pr-10")}
+              >
+                {CONTACT_TOPICS.map((topic) => (
+                  <option key={topic.value} value={topic.value}>
+                    {topic.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronRightIcon
+                size={16}
+                strokeWidth={2}
+                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 rotate-90 text-dim"
+              />
+            </span>
+          </PhoneField>
+          <PhoneField id={id("message")} label="Message" error={errors.message}>
+            <textarea
+              id={id("message")}
+              name="message"
+              placeholder="Hi Arun, ..."
+              value={fields.message}
+              onChange={update("message")}
+              maxLength={CONTACT_LIMITS.messageMax + 100}
+              aria-invalid={!!errors.message}
+              aria-describedby={described("message")}
+              className={cn(PHONE_INPUT, tone("message"), "block h-[132px] resize-none py-3 leading-normal")}
+            />
+          </PhoneField>
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="contact-phone-website">Website</label>
+            <input id="contact-phone-website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </div>
+          <div className="mt-1 flex flex-col">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-accent text-[16px] font-bold text-white disabled:opacity-75"
+            >
+              <SendIcon size={18} strokeWidth={2} />
+              {status === "sending" ? "Sending..." : "Send"}
+            </button>
+            <p role="status" className="text-[14px] leading-normal not-empty:mt-2.5">
+              {status === "failed" ? (
+                <span className="text-stop">Couldn&apos;t send right now. Email me at {mail}.</span>
+              ) : status === "offline" ? (
+                <span className="text-soft">The form is offline right now. Email me at {mail}.</span>
+              ) : status === "early" ? (
+                <span className="text-soft">That was quick. Wait a moment, then send again.</span>
+              ) : null}
+            </p>
+          </div>
+        </form>
+      )}
+      <p className="mt-3.5 text-[15px] text-soft">
+        Or email{" "}
+        <a href={`mailto:${PROFILE.email}`} className="-my-3.5 inline-block py-3.5 font-[650] text-accent-strong underline">
+          {PROFILE.email}
+        </a>
+      </p>
+    </div>
+  );
+}
+
 export function ContactPage() {
   const [fields, setFields] = useState<ContactFields>(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -81,9 +244,9 @@ export function ContactPage() {
   const [again, setAgain] = useState(false);
   const [copied, setCopied] = useState(false);
   const shownAt = useRef(0);
-  const honeypot = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const sentRef = useRef<HTMLParagraphElement>(null);
+  const phoneSentRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     shownAt.current = Date.now();
@@ -104,6 +267,7 @@ export function ContactPage() {
 
   useEffect(() => {
     if (status !== "sent") return;
+    phoneSentRef.current?.focus({ preventScroll: true });
     const timer = window.setTimeout(() => sentRef.current?.focus({ preventScroll: true }), 1250);
     return () => window.clearTimeout(timer);
   }, [status]);
@@ -117,14 +281,16 @@ export function ContactPage() {
       if (status === "failed" || status === "offline" || status === "early") setStatus("idle");
     };
 
-  const submit = async (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>, prefix = "contact", order: readonly (keyof ContactFields)[] = ORDER) => {
     event.preventDefault();
     if (status === "sending") return;
+    const trap = event.currentTarget.elements.namedItem("website");
+    const website = trap instanceof HTMLInputElement ? trap.value : "";
     const found = validateContact(fields);
     setErrors(found);
     if (Object.keys(found).length) {
-      const first = ORDER.find((key) => found[key]);
-      if (first) document.getElementById(`contact-${first}`)?.focus();
+      const first = order.find((key) => found[key]);
+      if (first) document.getElementById(`${prefix}-${first}`)?.focus();
       return;
     }
     if (Date.now() - shownAt.current < CONTACT_LIMITS.minMillis) {
@@ -136,7 +302,7 @@ export function ContactPage() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, website: honeypot.current?.value ?? "", startedAt: shownAt.current }),
+        body: JSON.stringify({ ...fields, website, startedAt: shownAt.current }),
       });
       if (response.ok) {
         setStatus("sent");
@@ -154,13 +320,13 @@ export function ContactPage() {
     }
   };
 
-  const writeAnother = () => {
+  const writeAnother = (prefix = "contact") => {
     setFields(EMPTY);
     setErrors({});
     setAgain(true);
     setStatus("idle");
     shownAt.current = Date.now();
-    window.setTimeout(() => document.getElementById("contact-name")?.focus({ preventScroll: true }), 60);
+    window.setTimeout(() => document.getElementById(`${prefix}-name`)?.focus({ preventScroll: true }), 60);
   };
 
   const sent = status === "sent";
@@ -171,10 +337,11 @@ export function ContactPage() {
     <section id="contact" data-page aria-labelledby="contact-title" className="page">
       <div className="page-inner gap-4 desk:gap-[clamp(10px,2.2vh,30px)]">
         <h2 id="contact-title" className="heading text-[40px] text-ink desk:text-[clamp(40px,7.4vh,104px)]">
-          Write to me
+          <span className="max-sm:hidden">Write to me</span>
+          <span className="sm:hidden">Contact</span>
         </h2>
 
-        <div className="mt-1 flex flex-col gap-4 desk:mt-0 desk:min-h-0 desk:flex-1 desk:justify-center desk:gap-[clamp(10px,2.2vh,28px)]">
+        <div className="mt-1 flex flex-col gap-4 max-sm:hidden desk:mt-0 desk:min-h-0 desk:flex-1 desk:justify-center desk:gap-[clamp(10px,2.2vh,28px)]">
         <div
           data-tour-target
           className="glass mx-auto grid w-full max-w-[1040px] rounded-[28px] px-5 py-6 desk:min-h-0 desk:max-w-[clamp(860px,128vh,1400px)] desk:px-[clamp(20px,4.8vh,72px)] desk:py-[clamp(16px,3.8vh,56px)]"
@@ -297,7 +464,7 @@ export function ContactPage() {
 
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="contact-website">Website</label>
-              <input id="contact-website" ref={honeypot} name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+              <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 desk:mt-[clamp(8px,2vh,26px)]">
@@ -358,7 +525,7 @@ export function ContactPage() {
                 </p>
                 <button
                   type="button"
-                  onClick={writeAnother}
+                  onClick={() => writeAnother()}
                   className="sent-text rounded-lg text-[15px] font-semibold text-accent-strong underline decoration-accent/40 underline-offset-4 hover:text-ink desk:text-[clamp(13px,1.9vh,19px)]"
                 >
                   Write another
@@ -409,7 +576,17 @@ export function ContactPage() {
         </div>
         </div>
 
-        <p className="text-center text-[13px] text-muted desk:text-[clamp(12px,1.55vh,15px)]">© 2026 Arun Kallam</p>
+        <PhoneContact
+          fields={fields}
+          errors={errors}
+          status={status}
+          update={update}
+          onSubmit={(event) => submit(event, "contact-phone", PHONE_ORDER)}
+          onAnother={() => writeAnother("contact-phone")}
+          sentRef={phoneSentRef}
+        />
+
+        <p className="text-center text-[13px] text-muted max-sm:mt-12 max-sm:text-dim desk:text-[clamp(12px,1.55vh,15px)]">© 2026 Arun Kallam</p>
       </div>
     </section>
   );

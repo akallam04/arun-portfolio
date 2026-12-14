@@ -215,7 +215,7 @@ export function ShortfallStage({ onLit, api }: StageProps) {
   return (
     <div ref={ref} className="flex min-h-0 flex-1 flex-col">
       <StageHeader>
-        <span className="text-[13px] font-semibold text-ink max-sm:basis-full max-sm:leading-tight desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">Run the credit check</span>
+        <span className="text-[13px] font-semibold text-ink max-sm:hidden desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">Run the credit check</span>
         <span className="flex-1 max-sm:hidden" />
         <span className="contents max-sm:flex max-sm:min-w-0 max-sm:flex-1 max-sm:rounded-xl max-sm:border max-sm:border-slate-900/[0.10] max-sm:bg-white/55">
           <SmallButton onClick={() => run("released")} pressed={released !== "idle"} className={RUN_PHONE}>

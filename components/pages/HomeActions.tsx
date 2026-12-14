@@ -7,7 +7,7 @@ import { cn, EXTERNAL } from "@/lib/cn";
 import { useSite } from "../site/SiteContext";
 
 const BUTTON =
-  "inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-colors max-sm:justify-center max-sm:px-3.5 desk:h-[clamp(40px,6vh,62px)] desk:px-[clamp(14px,2vh,24px)] desk:text-[clamp(14px,1.95vh,20px)]";
+  "inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-colors desk:h-[clamp(40px,6vh,62px)] desk:px-[clamp(14px,2vh,24px)] desk:text-[clamp(14px,1.95vh,20px)]";
 
 function IconButton({ href, label, children }: { href: string; label: string; children: ReactNode }) {
   return (
@@ -36,17 +36,16 @@ function IconButton({ href, label, children }: { href: string; label: string; ch
 export function HomeActions() {
   const { agentEnabled, openAgent, startTour } = useSite();
   return (
-    <div className="flex flex-wrap items-center gap-2.5 max-sm:gap-2 desk:gap-[clamp(8px,1.4vh,14px)]">
+    <div className="flex flex-wrap items-center gap-2.5 desk:gap-[clamp(8px,1.4vh,14px)]">
       <button
         type="button"
         onClick={startTour}
-        className={cn(BUTTON, "bg-accent text-white shadow-[0_10px_28px_rgba(2,132,199,0.32)] hover:bg-accent-strong max-sm:flex-1")}
+        className={cn(BUTTON, "bg-accent text-white shadow-[0_10px_28px_rgba(2,132,199,0.32)] hover:bg-accent-strong")}
       >
         <PlayIcon size={14} />
-        <span className="max-sm:hidden">Start the 60-second tour</span>
-        <span className="sm:hidden">Tour</span>
+        Start the 60-second tour
       </button>
-      <a href={PROFILE.resume} {...EXTERNAL} className={cn(BUTTON, "glass text-ink hover:text-accent-strong max-sm:flex-1")}>
+      <a href={PROFILE.resume} {...EXTERNAL} className={cn(BUTTON, "glass text-ink hover:text-accent-strong")}>
         <FileIcon size={16} className="text-accent-strong" />
         Resume
       </a>
@@ -56,7 +55,7 @@ export function HomeActions() {
           Ask my agent
         </button>
       ) : null}
-      <span className="flex gap-2.5 max-sm:gap-2 desk:gap-[clamp(8px,1.4vh,14px)]">
+      <span className="flex gap-2.5 desk:gap-[clamp(8px,1.4vh,14px)]">
         <IconButton href={PROFILE.github} label="GitHub">
           <GitHubIcon size={18} />
         </IconButton>

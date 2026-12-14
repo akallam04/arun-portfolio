@@ -17,12 +17,12 @@ const UNTIL = START + LEG * (STOPS - 1) + LIT_FOR + 100;
 const DESK = "(min-width: 1024px) and (min-height: 600px)";
 const STRIP_LOOP = 3600;
 
-function Rich({ text }: { text: string }) {
+function Rich({ text, strong = "font-bold text-ink" }: { text: string; strong?: string }) {
   return (
     <>
       {text.split("**").map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i} className="font-bold text-ink">
+          <strong key={i} className={strong}>
             {part}
           </strong>
         ) : (
@@ -543,7 +543,7 @@ export function ExperiencePage() {
         </div>
         <div
           ref={ref}
-          className="flex flex-col gap-3 desk:min-h-0 desk:flex-1 desk:justify-center-safe desk:gap-[clamp(6px,calc(var(--u)*1.4),20px)] tight:gap-1.5"
+          className="flex flex-col gap-3 max-sm:hidden desk:min-h-0 desk:flex-1 desk:justify-center-safe desk:gap-[clamp(6px,calc(var(--u)*1.4),20px)] tight:gap-1.5"
         >
           {timeline("cramped:hidden")}
 
@@ -565,6 +565,48 @@ export function ExperiencePage() {
               ))}
             </ol>
           </div>
+        </div>
+        <div className="mt-6 flex flex-col gap-4 leading-[normal] text-head sm:hidden">
+          {full.map((job) => (
+            <article key={job.id} className="flex flex-col rounded-[20px] border border-line bg-white p-5">
+              {job.dates.endsWith("Present") ? (
+                <span className="mb-2.5 self-start rounded-lg bg-[#e4f5ec] px-2 py-1 text-[13px] font-[650] text-go-text">Now</span>
+              ) : null}
+              <h3 className="text-[20px] font-extrabold leading-[1.2] font-stretch-112%">{job.role}</h3>
+              <p className="mt-1 text-[16px] font-[650]">{job.company}</p>
+              <p className="mt-0.5 text-[14px] text-dim">
+                {job.dates}, {job.place}
+              </p>
+              <ul className="mt-3.5 flex list-disc flex-col gap-2.5 pl-[18px] text-[15px] leading-[1.55] text-body">
+                {job.lines.map((line) => (
+                  <li key={line}>
+                    <Rich text={line} strong="font-bold" />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+          <h3 className="mt-4 text-[19px] font-extrabold font-stretch-112%">Earlier</h3>
+          <ul className="rounded-[20px] border border-line bg-white">
+            {earlier.map((job) => (
+              <li
+                key={job.id}
+                className="relative flex flex-col gap-[3px] px-[18px] py-4 before:absolute before:inset-x-[18px] before:top-0 before:h-px before:bg-rule first:before:hidden"
+              >
+                <h4 className="text-[16px] font-[750]">
+                  {job.role}, {job.company}
+                </h4>
+                <p className="text-[14px] text-dim">
+                  {job.dates}, {job.place}
+                </p>
+                {job.lines.map((line) => (
+                  <p key={line} className="mt-1 text-[15px] leading-normal text-soft">
+                    <Rich text={line} strong="font-bold" />
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

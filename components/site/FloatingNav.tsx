@@ -6,6 +6,10 @@ import { PROFILE } from "@/lib/data";
 import { CloseIcon, MenuIcon, PlayIcon } from "../icons";
 import { cn, EXTERNAL } from "@/lib/cn";
 
+const ACTIVE = "bg-white/90 text-accent-strong max-sm:bg-tint";
+const IDLE = "text-ink hover:bg-white/60 max-sm:text-head max-sm:hover:bg-mist";
+const PHONE_ICON = "max-sm:size-[18px] max-sm:[stroke-width:2]";
+
 export function FloatingNav({ current, onStartTour }: { current: PageId; onStartTour: () => void }) {
   const active = navFor(current);
   const [open, setOpen] = useState(false);
@@ -35,10 +39,10 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
 
   return (
     <div className="pointer-events-auto relative w-full max-w-[560px] lg:w-auto lg:max-w-none">
-      <nav aria-label="Main" className="glass flex h-[var(--nav-h)] items-center gap-1 rounded-2xl pl-4 pr-1.5 lg:pl-5">
+      <nav aria-label="Main" className="glass flex h-[var(--nav-h)] items-center gap-1 rounded-2xl pl-4 pr-1.5 max-sm:border-line! max-sm:bg-white/90! max-sm:shadow-none! lg:pl-5">
         <a
           href="#home"
-          className="mr-auto whitespace-nowrap pr-2 text-[17px] font-extrabold tracking-[-0.01em] text-ink max-sm:leading-[44px] desk:text-[clamp(16px,2.3vh,22px)] lg:mr-3"
+          className="mr-auto whitespace-nowrap pr-2 text-[17px] font-extrabold tracking-[-0.01em] text-ink max-sm:leading-[44px] max-sm:text-head desk:text-[clamp(16px,2.3vh,22px)] lg:mr-3"
           style={{ fontStretch: "118%" }}
         >
           {PROFILE.name}
@@ -85,9 +89,9 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
           aria-expanded={open}
           aria-controls="nav-sheet"
           onClick={() => setOpen((value) => !value)}
-          className="ml-1 inline-flex h-10 items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/70 px-3 text-[14px] font-semibold text-ink max-sm:h-11 max-sm:px-3.5 max-sm:text-[15px] lg:hidden"
+          className="ml-1 inline-flex h-10 items-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/70 px-3 text-[14px] font-semibold text-ink max-sm:h-11 max-sm:border-line max-sm:bg-white max-sm:px-3.5 max-sm:text-[15px] max-sm:text-head lg:hidden"
         >
-          {open ? <CloseIcon size={16} /> : <MenuIcon size={16} />}
+          {open ? <CloseIcon size={16} className={PHONE_ICON} /> : <MenuIcon size={16} className={PHONE_ICON} />}
           Menu
         </button>
       </nav>
@@ -95,7 +99,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
         ref={sheetRef}
         id="nav-sheet"
         hidden={!open}
-        className="glass absolute inset-x-0 top-[calc(100%+8px)] rounded-[20px] p-2 lg:hidden"
+        className="glass absolute inset-x-0 top-[calc(100%+8px)] rounded-[20px] p-2 max-sm:border-line! max-sm:bg-white! max-sm:shadow-[0_12px_32px_rgba(11,37,64,0.12)]! lg:hidden"
       >
         <ul className="grid gap-1">
           <li>
@@ -105,7 +109,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
               aria-current={active === "home" ? "page" : undefined}
               className={cn(
                 "block rounded-xl px-4 py-3 text-[16px] font-medium",
-                active === "home" ? "bg-white/90 text-accent-strong" : "text-ink hover:bg-white/60"
+                active === "home" ? ACTIVE : IDLE
               )}
             >
               Home
@@ -119,21 +123,21 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
                 aria-current={item.id === active ? "page" : undefined}
                 className={cn(
                   "block rounded-xl px-4 py-3 text-[16px] font-medium",
-                  item.id === active ? "bg-white/90 text-accent-strong" : "text-ink hover:bg-white/60"
+                  item.id === active ? ACTIVE : IDLE
                 )}
               >
                 {item.label}
               </a>
             </li>
           ))}
-          <li className="mt-1 grid grid-cols-2 gap-2">
+          <li className="mt-1 grid grid-cols-2 gap-2 max-sm:grid-cols-1">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 onStartTour();
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/80 px-4 py-3 text-[16px] font-semibold text-ink"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/[0.10] bg-white/80 px-4 py-3 text-[16px] font-semibold text-ink max-sm:hidden"
             >
               <PlayIcon size={13} className="text-accent-strong" />
               Tour
@@ -142,7 +146,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
               href={PROFILE.resume}
               {...EXTERNAL}
               onClick={() => setOpen(false)}
-              className="block rounded-xl bg-accent px-4 py-3 text-center text-[16px] font-semibold text-white"
+              className="block rounded-xl bg-accent px-4 py-3 text-center text-[16px] font-semibold text-white max-sm:font-bold"
             >
               Resume
             </a>

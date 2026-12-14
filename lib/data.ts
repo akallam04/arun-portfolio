@@ -45,7 +45,7 @@ export type LinkIcon = "demo" | "code" | "doc" | "results" | "release" | "test";
 
 export type ProjectLink = { label: string; href: string; icon: LinkIcon };
 
-export type ProofCard = { label: string; value: string; text: string };
+export type ProofCard = { label: string; value: string; text: string; short: string };
 
 export type MainProjectId = "shopify" | "oversold" | "shortfall";
 
@@ -58,11 +58,13 @@ export type MainProject = {
   hook: string;
   line?: string;
   links: ProjectLink[];
+  demo: string;
   stageLabel: string;
   stageSummary: string;
   cards: ProofCard[];
   tech: string[];
   extra?: string[];
+  cost?: string;
   guarantees?: string[];
   credit?: string;
 };
@@ -84,6 +86,7 @@ export const SHOPIFY: MainProject = {
       icon: "test",
     },
   ],
+  demo: "Try the demo",
   stageLabel: "The eval, 200 simulated chats per setting",
   stageSummary:
     "One dot per simulated chat, 200 per setting. With prompt-only rules, 42 of 200 chats had an unsafe change. With the code-enforced confirmation gate, 0 of 200 did. Safe resolution: 75.5% with prompt-only rules, 95% with the gate in code. Then the model switch: cost per resolved chat went from $0.0132 on Claude Haiku 4.5 to $0.0007 on Claude Haiku 5.5, after Haiku 5.5 passed the same eval. A second mode, Try the gate, is a simplified support chat where you pick the customer's reply.",
@@ -92,16 +95,19 @@ export const SHOPIFY: MainProject = {
       label: "With the gate in code",
       value: "0 of 200",
       text: "simulated chats had an unsafe change, down from 42 with prompt-only rules.",
+      short: "chats with an unsafe change once the gate was in code, down from 42 with prompt-only rules",
     },
     {
       label: "Safe resolution",
       value: "95%",
       text: "with the gate in code, up from 75.5% with prompt-only rules.",
+      short: "safe resolution, up from 75.5%",
     },
     {
       label: "Cost per resolved chat",
       value: "$0.0007",
       text: "on Claude Haiku 5.5, down from $0.0132 on Haiku 4.5. The switch came after Haiku 5.5 passed the same eval.",
+      short: "per resolved chat on Claude Haiku 5.5, down from $0.0132",
     },
   ],
   tech: ["Python", "LangGraph", "FastAPI", "Claude API", "MCP", "ChromaDB", "AWS"],
@@ -138,6 +144,7 @@ export const OVERSOLD: MainProject = {
       icon: "release",
     },
   ],
+  demo: "Watch the race",
   stageLabel: "Two oversell bugs, replayed from saved runs",
   stageSummary:
     "Two scenarios from saved runs. Last unit, two servers: a shop has 1 item left. Shopper A and Shopper B send Place order to two servers within 0.01 ms of each other, and both get Order confirmed at 127 ms, so the shared database ends with 2 orders for 1 item. As released, this happened in 30 of 30 runs on Medusa 2.19.0, 28 of 30 on 2.21.2, 29 of 30 on 2.22.0 and 30 of 30 on 2.23.1. With community fix #17420 on 2.22.0, 0 of 30. Multi-line cart: a cart needing 8 units with 6 in stock was accepted in 30 of 30 runs on each release. With community fix #16961 on 2.22.0, 0 of 30. A contributor's combined fix took both to 0 of 30 on 2.23.1, and no check failed in any of its 450 runs.",
@@ -146,22 +153,27 @@ export const OVERSOLD: MainProject = {
       label: "Jepsen-style Go harness",
       value: "4,020",
       text: "runs, all rechecked in CI. It races concurrent checkouts on local Medusa copies and checks every request and database row.",
+      short: "runs, all rechecked in CI",
     },
     {
       label: "Reproduced two unfixed oversell bugs",
       value: "117 of 120",
       text: "runs where two servers sold the last unit twice with the default in-memory lock. A multi-line cart oversold in 30 of 30 runs on each of four Medusa releases.",
+      short: "runs where two servers sold the last unit twice",
     },
     {
       label: "Verified three unmerged community fixes",
       value: "0 failed checks",
       text: "in 450 runs with a contributor's combined fix, shared for testing with Oversold. It stopped both bugs, while the other two fixes stopped only their own bug. All three were built from source.",
+      short: "in 450 runs with a contributor's combined fix",
     },
   ],
   tech: ["Go", "PostgreSQL", "Redis", "Docker"],
   credit:
     "The bugs were reported by other people on Medusa's issue tracker, and the fixes were proposed by other developers. Oversold reproduced the bugs and tested the fixes.",
 };
+
+const SHORTFALL_COST = "$5.75 spent of a hard $20 cap";
 
 export const SHORTFALL: MainProject = {
   id: "shortfall",
@@ -189,6 +201,7 @@ export const SHORTFALL: MainProject = {
       icon: "release",
     },
   ],
+  demo: "Run the credit check",
   stageLabel: "How a test earns credit",
   stageSummary:
     "The credit check: the agent's test runs on the shop as released, where the rule is broken, and on the shop with the community's fix, where the rule held. Only a test that does both counts as reproduced. Trials that reproduced all 3 bug scenarios: test grid with no AI, 10 of 10. Claude Haiku 5.5, 3 of 10. Haiku when it couldn't stop early, 7 of 10. Claude Sonnet 5.5, 9 of 10. The follow-ups were set in advance, and neither gap passed the planned test.",
@@ -197,20 +210,24 @@ export const SHORTFALL: MainProject = {
       label: "Each race scenario",
       value: "7 of 10",
       text: "With no bug report, Claude Haiku 5.5 reproduced each race scenario in 7 of 10 trials for under 2 cents per trial.",
+      short: "trials where Claude Haiku 5.5 reproduced each race scenario with no bug report, for under 2 cents per trial",
     },
     {
       label: "All 3 bug scenarios",
       value: "10 of 10",
       text: "trials for a no-AI test grid. Claude Haiku 5.5 covered all 3 bug scenarios in only 3 of 10.",
+      short: "trials where a no-AI test grid covered all 3 bug scenarios. Haiku 5.5 did it in 3 of 10.",
     },
     {
       label: "All public",
       value: "16,994 runs",
       text: "CI rebuilds every result from them.",
+      short: "all public. CI rebuilds every result from them.",
     },
   ],
   tech: ["Python", "Claude API", "Docker"],
-  extra: ["Prompt caching", "Retries", "Crash-safe resume", "$5.75 spent of a hard $20 cap"],
+  extra: ["Prompt caching", "Retries", "Crash-safe resume", SHORTFALL_COST],
+  cost: SHORTFALL_COST,
 };
 
 export const MAIN_PROJECTS: MainProject[] = [SHOPIFY, OVERSOLD, SHORTFALL];
@@ -226,14 +243,18 @@ export type MoreProject = {
   wide?: boolean;
 };
 
+const AUTODATA_TAGLINE = "Fine-tuning data that has to earn its place.";
+const AUTODATA_KEEP = "It keeps a question only if a small model struggles and a large model solves it.";
+
 export const OPENAUTODATA = {
   id: "openautodata",
   repo: "ritvikreddygangula/Open-AutoData",
   name: "OpenAutodata",
   badge: "Built at sunhacks, Oct 2026",
   event: "Hacktoberfest Hack Day Tempe x sunhacks",
-  tagline: "Fine-tuning data that has to earn its place.",
-  line: "An open-weight take on Meta FAIR's AutoData loop. It keeps a question only if a small model struggles and a large model solves it.",
+  tagline: AUTODATA_TAGLINE,
+  line: `An open-weight take on Meta FAIR's AutoData loop. ${AUTODATA_KEEP}`,
+  phoneLine: `${AUTODATA_TAGLINE} ${AUTODATA_KEEP}`,
   kept: "Kept questions: small model 27.8, large model 84.2 (judge score out of 100)",
   small: 27.8,
   large: 84.2,
@@ -508,6 +529,7 @@ export const ABOUT = {
     monogram: "AK",
     name: "Arun Teja Reddy Kallam",
     goesBy: "Goes by Arun",
+    nameLine: "Arun Teja Reddy Kallam, goes by Arun",
     place: "Tempe, Arizona",
   },
   body: "I study Computer Science at Arizona State University. I like building AI agents, and I like proving they work even more: simulated customers, saved runs, and checks that run in CI.",
