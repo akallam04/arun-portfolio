@@ -134,7 +134,7 @@ export function PlayPause({ paused, onClick }: { paused: boolean; onClick: () =>
 
 export function StageHeader({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.06] px-3 py-2.5 desk:gap-[clamp(6px,calc(var(--u)*1),12px)] desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:py-[clamp(7px,calc(var(--u)*1.2),14px)] tight:short:py-[5px]">
+    <div className="flex flex-wrap items-center gap-2 border-b border-slate-900/[0.06] px-3 py-2.5 max-sm:mx-3 max-sm:border-rule max-sm:px-0 desk:gap-[clamp(6px,calc(var(--u)*1),12px)] desk:px-[clamp(12px,calc(var(--u)*1.8),24px)] desk:py-[clamp(7px,calc(var(--u)*1.2),14px)] tight:short:py-[5px]">
       {children}
     </div>
   );

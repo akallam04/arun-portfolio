@@ -132,13 +132,13 @@ export function PhoneProject({ project, status, first }: { project: MainProject;
             ))}
           </ul>
           <PhoneDemo project={project} />
-          <ul className="mt-2.5 flex flex-wrap gap-2" aria-label={`${project.name} links`}>
+          <ul className="mt-2.5 grid grid-cols-2 gap-2" aria-label={`${project.name} links`}>
             {project.links.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="last:odd:col-span-2">
                 <a
                   href={link.href}
                   {...EXTERNAL}
-                  className="flex h-11 items-center rounded-xl border border-line px-3 text-[15px] font-semibold text-accent-strong"
+                  className="flex h-11 items-center justify-center rounded-xl border border-line px-3 text-[15px] font-semibold text-accent-strong"
                 >
                   {link.label}
                   <span className="sr-only">, {project.name}</span>

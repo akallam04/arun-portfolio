@@ -188,6 +188,15 @@ function Grid({
   );
 }
 
+function CostRow({ model, cost, tone }: { model: string; cost: string; tone: string }) {
+  return (
+    <div className={cn("flex items-center justify-between px-3 py-1 transition-colors duration-300", tone)}>
+      <dt>{model}</dt>
+      <dd>{cost}</dd>
+    </div>
+  );
+}
+
 function Bar({ label, value, width, show }: { label: string; value: string; width: number; show: number }) {
   return (
     <div className="grid grid-cols-[minmax(0,8.6em)_minmax(0,1fr)_3.2em] items-center gap-2 text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)] tight:leading-4">
@@ -334,7 +343,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
 
       <div
         className={cn(
-          "min-h-0 flex-1 content-center gap-4 px-4 py-3 max-sm:gap-3 max-sm:px-3.5 max-sm:pb-3.5 max-sm:pt-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,calc(var(--u)*2),28px)] desk:py-[clamp(8px,calc(var(--u)*1.6),20px)] tight:py-1.5",
+          "min-h-0 flex-1 content-center gap-4 px-4 py-3 max-sm:gap-3 max-sm:px-3 max-sm:pb-3.5 max-sm:pt-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center desk:gap-[clamp(14px,2.4vw,40px)] desk:px-[clamp(14px,calc(var(--u)*2),28px)] desk:py-[clamp(8px,calc(var(--u)*1.6),20px)] tight:py-1.5",
           mode === "eval" ? "grid" : "hidden"
         )}
       >
@@ -383,10 +392,14 @@ export function ShopifyStage({ onLit, api }: StageProps) {
               <p className="text-[13px] font-semibold text-ink desk:text-[length:clamp(12px,calc(var(--u)*1.55),17px)] tight:leading-4">
                 Cost per resolved chat
               </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 desk:mt-[clamp(3px,calc(var(--u)*0.7),9px)] tight:gap-1">
+              <dl className="mt-1.5 divide-y divide-rule overflow-hidden rounded-xl border border-line text-[13px] font-semibold leading-snug tabular-nums sm:hidden">
+                <CostRow model="Claude Haiku 4.5" cost="$0.0132" tone={modelSwitched ? "text-muted" : "text-ink"} />
+                <CostRow model="Claude Haiku 5.5" cost="$0.0007" tone={modelSwitched ? "bg-emerald-50 text-good-strong" : "text-muted"} />
+              </dl>
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5 max-sm:hidden desk:mt-[clamp(3px,calc(var(--u)*0.7),9px)] tight:gap-1">
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-slate-900/10 bg-white/60 text-muted" : "border-slate-900/15 bg-white text-ink"
                   )}
                 >
@@ -401,7 +414,7 @@ export function ShopifyStage({ onLit, api }: StageProps) {
                 <ArrowRightIcon size={12} className="-ml-1 text-accent-strong" aria-hidden="true" />
                 <span
                   className={cn(
-                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 max-sm:text-[13px] desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
+                    "rounded-lg border px-2 py-0.5 text-[12.5px] font-semibold tabular-nums transition-colors duration-300 desk:text-[length:clamp(12px,calc(var(--u)*1.5),16px)]",
                     modelSwitched ? "border-emerald-500/50 bg-emerald-50 text-good-strong" : "border-slate-900/10 bg-white/60 text-muted"
                   )}
                 >

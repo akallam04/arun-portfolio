@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { useReducedMotion } from "@/lib/figure";
+import { lockPage } from "@/lib/lock";
 import { CloseIcon } from "./icons";
 import { cn } from "@/lib/cn";
 
@@ -58,26 +59,16 @@ export function Sheet({ kind, labelledBy, opener, onExited, className, children 
 
   useEffect(() => {
     const root = sheet.current;
-    const body = document.body;
-    const y = window.scrollY;
-    const before = body.getAttribute("style");
-    Object.assign(body.style, { position: "fixed", top: `-${y}px`, left: "0", right: "0", width: "100%" });
-    const shut = Array.from(body.children).filter(
-      (node): node is HTMLElement => node !== root && node instanceof HTMLElement && !node.inert
-    );
-    shut.forEach((node) => (node.inert = true));
+    const unlock = lockPage(root);
     root?.querySelector<HTMLElement>("[data-sheet-close]")?.focus({ preventScroll: true });
     const returnTo = opener.current;
     return () => {
-      shut.forEach((node) => (node.inert = false));
-      if (before === null) body.removeAttribute("style");
-      else body.setAttribute("style", before);
+      unlock();
       const target = goal.current ? document.getElementById(goal.current) : null;
       if (target) {
         target.scrollIntoView({ block: "start", behavior: "instant" });
         focusTarget(target);
       } else {
-        window.scrollTo({ top: y, behavior: "instant" });
         returnTo?.focus({ preventScroll: true });
       }
     };
@@ -176,7 +167,7 @@ export function Sheet({ kind, labelledBy, opener, onExited, className, children 
     <div ref={sheet} className="fixed inset-0 z-[120] sm:hidden">
       {kind === "bottom" ? (
         <div
-          className={cn("absolute inset-0 bg-[rgba(11,37,64,0.38)]", closing ? "shade-out" : "shade-in")}
+          className={cn("absolute inset-0 bg-shade", closing ? "shade-out" : "shade-in")}
           onClick={close}
           aria-hidden="true"
         />

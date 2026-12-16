@@ -271,6 +271,7 @@ export function SiteShell({
     <SiteContext.Provider value={api}>
       <Background />
       <header className="pointer-events-none fixed inset-x-0 top-[var(--nav-top)] z-50 flex justify-center px-3">
+        <div className="pointer-events-auto absolute inset-x-0 -bottom-2 top-[calc(var(--nav-top)*-1)] bg-page sm:hidden" aria-hidden="true" />
         {tour ? (
           <TourBar
             ref={tourBarRef}

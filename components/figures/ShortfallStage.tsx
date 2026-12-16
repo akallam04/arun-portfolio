@@ -58,8 +58,14 @@ const TRIALS = [
   },
 ];
 const FOLLOW_UP = "Follow-ups were set in advance. Neither gap passed the planned test.";
+const RUNS: { id: Run; label: [string, string] }[] = [
+  { id: "released", label: ["Run on the shop", "as released"] },
+  { id: "fixed", label: ["Run with the", "community's fix"] },
+];
 const RUN_PHONE =
-  "max-sm:min-w-0 max-sm:flex-1 max-sm:shrink max-sm:whitespace-normal max-sm:rounded-xl max-sm:border-[3px] max-sm:border-transparent max-sm:bg-clip-padding max-sm:px-2 max-sm:text-center max-sm:leading-tight";
+  "max-sm:min-w-0 max-sm:flex-1 max-sm:shrink max-sm:whitespace-normal max-sm:rounded-[10px] max-sm:border-[3px] max-sm:border-transparent max-sm:bg-clip-padding max-sm:px-1! max-sm:text-center max-sm:leading-tight max-sm:hover:border-transparent";
+const RUN_PLAYING = "max-sm:bg-white max-sm:text-accent-strong max-sm:shadow-[0_2px_10px_rgba(30,80,150,0.14)]";
+const RUN_RESTING = "max-sm:bg-transparent max-sm:text-ink-2";
 
 type RunState = "idle" | "running" | "done";
 
@@ -218,12 +224,29 @@ export function ShortfallStage({ onLit, api }: StageProps) {
         <span className="text-[13px] font-semibold text-ink max-sm:hidden desk:text-[length:clamp(12px,calc(var(--u)*1.6),17px)]">Run the credit check</span>
         <span className="flex-1 max-sm:hidden" />
         <span className="contents max-sm:flex max-sm:min-w-0 max-sm:flex-1 max-sm:rounded-xl max-sm:border max-sm:border-slate-900/[0.10] max-sm:bg-white/55">
-          <SmallButton onClick={() => run("released")} pressed={released !== "idle"} className={RUN_PHONE}>
-            Run on the shop as released
-          </SmallButton>
-          <SmallButton onClick={() => run("fixed")} pressed={fixed !== "idle"} className={RUN_PHONE}>
-            Run with the community&apos;s fix
-          </SmallButton>
+          {RUNS.map(({ id, label }) => {
+            const state = id === "released" ? released : fixed;
+            const playing = state === "running";
+            return (
+              <SmallButton
+                key={id}
+                onClick={() => run(id)}
+                pressed={phone ? playing : state !== "idle"}
+                className={cn(RUN_PHONE, playing ? RUN_PLAYING : RUN_RESTING)}
+              >
+                {phone ? (
+                  <span>
+                    {state === "done" ? <CheckIcon size={12} strokeWidth={3} className="mr-1 inline-block align-[-1px] text-dim" /> : null}
+                    {label[0]}
+                    <br />
+                    {label[1]}
+                  </span>
+                ) : (
+                  label.join(" ")
+                )}
+              </SmallButton>
+            );
+          })}
         </span>
         {auto ? <PlayPause paused={paused} onClick={togglePause} /> : null}
       </StageHeader>

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NAV, navFor, type PageId } from "@/lib/pages";
 import { PROFILE } from "@/lib/data";
+import { usePhone } from "@/lib/figure";
+import { lockPage } from "@/lib/lock";
 import { CloseIcon, MenuIcon, PlayIcon } from "../icons";
 import { cn, EXTERNAL } from "@/lib/cn";
 
@@ -12,9 +14,17 @@ const PHONE_ICON = "max-sm:size-[18px] max-sm:[stroke-width:2]";
 
 export function FloatingNav({ current, onStartTour }: { current: PageId; onStartTour: () => void }) {
   const active = navFor(current);
+  const phone = usePhone();
   const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (!open || !phone) return;
+    return lockPage(rootRef.current);
+  }, [open, phone]);
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +36,7 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
     };
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (sheetRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
+      if ([shadeRef, sheetRef, buttonRef].some((ref) => ref.current?.contains(target))) return;
       setOpen(false);
     };
     window.addEventListener("keydown", onKey);
@@ -38,8 +48,21 @@ export function FloatingNav({ current, onStartTour }: { current: PageId; onStart
   }, [open]);
 
   return (
-    <div className="pointer-events-auto relative w-full max-w-[560px] lg:w-auto lg:max-w-none">
-      <nav aria-label="Main" className="glass flex h-[var(--nav-h)] items-center gap-1 rounded-2xl pl-4 pr-1.5 max-sm:border-line! max-sm:bg-white/90! max-sm:shadow-none! lg:pl-5">
+    <div ref={rootRef} className="pointer-events-auto relative w-full max-w-[560px] lg:w-auto lg:max-w-none">
+      <div
+        ref={shadeRef}
+        hidden={!open}
+        onClick={() => setOpen(false)}
+        className="shade-in fixed inset-0 bg-shade sm:hidden"
+        aria-hidden="true"
+      />
+      <nav
+        aria-label="Main"
+        className={cn(
+          "glass flex h-[var(--nav-h)] items-center gap-1 rounded-2xl pl-4 pr-1.5 max-sm:relative max-sm:border-line! max-sm:shadow-none! lg:pl-5",
+          open ? "max-sm:bg-white!" : "max-sm:bg-white/90!"
+        )}
+      >
         <a
           href="#home"
           className="mr-auto whitespace-nowrap pr-2 text-[17px] font-extrabold tracking-[-0.01em] text-ink max-sm:leading-[44px] max-sm:text-head desk:text-[clamp(16px,2.3vh,22px)] lg:mr-3"
